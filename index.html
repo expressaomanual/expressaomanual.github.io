@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedido de quadro da Expressão Manual</title>
+<meta name="claude:search" content="Página de pedido de um quadro bordado com a primeira escrita de uma criança. A pessoa envia a foto do nome escrito (a página tira o fundo e as linhas do caderno), escolhe a cor da linha do bordado em relevo, o tecido do fundo e a cor da moldura de 15 × 21 cm com vidro, diz se vai pendurar na parede ou apoiar na estante, gira uma prévia do quadro em 3D preenche nome completo, CPF, celular e @ do Instagram e monta o pedido para mandar pelo Instagram, em um cartão em imagem com o quadro de frente e por trás, que o botão copia inteiro. Visual de caderno de caligrafia, com papel pautado e margem vermelha. Configurador de produto, formulário de encomenda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Caderno de caligrafia: papel pautado, margem vermelha, tinta de caneta.
+     Celular: uma coluna, com o quadro preso no topo. Computador: passos junto da margem, quadro fixo à direita. */
+  --papel:#F6F8FB;
+  --pauta:#D7E2F0;
+  --margem:#C93A2E;
+  --tinta:#1C2A4E;
+  --grafite:#566072;
+  --folha:#FFFFFF;
+  --borda:#C3CEDF;
+  --display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
+  --corpo:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --recuo:44px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:repeating-linear-gradient(180deg,transparent 0 31px,var(--pauta) 31px 32px),var(--papel);
+  color:var(--tinta);
+  font-family:var(--corpo);
+  font-size:16px;
+  line-height:1.5;
+}
+.pagina{
+  position:relative;
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 16px 72px calc(var(--recuo) + 16px);
+}
+.pagina::before{
+  content:"";
+  position:absolute;
+  left:var(--recuo);
+  top:0;bottom:0;
+  width:2px;
+  background:var(--margem);
+  opacity:.5;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--margem);outline-offset:2px}
+
+.aviso{
+  margin:0;
+  padding:8px 0;
+  font-size:13px;
+  color:var(--grafite);
+}
+.topo{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 16px;
+  padding:12px 0 0;
+}
+.marca{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:20px;
+  letter-spacing:-.01em;
+}
+.arroba{font-size:14px;color:var(--grafite)}
+
+.abertura{padding:28px 0 20px;max-width:720px}
+h1{
+  margin:0 0 12px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(30px,6.2vw,54px);
+  line-height:1.04;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.abertura p{margin:0;font-size:17px;max-width:58ch;color:var(--grafite)}
+
+.oficina{display:flex;flex-direction:column;gap:8px}
+
+/* O quadro */
+.palco{
+  position:sticky;
+  top:0;
+  z-index:5;
+  margin:0 -16px 0 calc(-1 * (var(--recuo) + 16px));
+  padding:12px 16px 10px;
+  background:var(--papel);
+  border-bottom:1px solid var(--borda);
+}
+.palco figure{margin:0;position:relative}
+.palco canvas{
+  display:block;
+  margin:0 auto;
+  max-width:100%;
+  max-height:34vh;
+  width:auto;height:auto;
+  filter:drop-shadow(0 8px 14px rgba(28,42,78,.22));
+}
+#palco3d{
+  width:100%;
+  aspect-ratio:4/3;
+  max-height:34vh;
+  margin:0 auto;
+  touch-action:none;
+  cursor:grab;
+}
+#palco3d:active{cursor:grabbing}
+#palco3d canvas{display:block;width:100%;height:100%;max-height:none;filter:none;border-radius:6px}
+.giro{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:2px 14px;
+  margin:8px 0 0;
+  font-size:13.5px;
+  color:var(--grafite);
+}
+.elo{
+  padding:4px 2px;
+  border:0;
+  background:none;
+  color:var(--tinta);
+  font:600 13.5px/1.3 var(--corpo);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.etiqueta{
+  position:absolute;
+  left:0;top:0;
+  padding:3px 8px;
+  background:var(--tinta);
+  color:#fff;
+  font-size:12px;
+  font-weight:600;
+  border-radius:4px;
+}
+.legenda{
+  margin:6px 0 0;
+  font-size:13.5px;
+  text-align:center;
+  color:var(--tinta);
+}
+.ressalva{margin:2px 0 0;font-size:12.5px;text-align:center;color:var(--grafite)}
+
+/* Os passos */
+.passos{display:flex;flex-direction:column;min-width:0}
+.passo{position:relative;padding:26px 0 6px}
+.num{
+  position:absolute;
+  left:calc(-1 * (var(--recuo) + 16px));
+  top:24px;
+  width:var(--recuo);
+  text-align:center;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:24px;
+  line-height:1.2;
+  color:var(--margem);
+}
+h2{
+  margin:0 0 4px;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:22px;
+  line-height:1.2;
+  letter-spacing:-.01em;
+}
+.passo > p{margin:0 0 12px;color:var(--grafite);max-width:56ch}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+legend{padding:0;margin-bottom:6px;font-weight:600;font-size:14px}
+
+.grupo{display:flex;flex-wrap:wrap;gap:8px}
+.opcao{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:46px;
+  padding:8px 14px 8px 9px;
+  background:var(--folha);
+  border:1.5px solid var(--borda);
+  border-radius:10px;
+  cursor:pointer;
+  transition:border-color .12s, box-shadow .12s;
+}
+.opcao input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opcao:hover{border-color:var(--grafite)}
+.opcao:has(input:checked){border-color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.opcao:has(input:focus-visible){outline:3px solid var(--margem);outline-offset:2px}
+.opcao b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.opcao small{display:block;font-size:13px;color:var(--grafite);line-height:1.3}
+.opcao.so-texto{padding-left:14px}
+.opcao.larga{flex:1 1 170px;align-items:flex-start;padding:10px 12px}
+.amostra{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cor);border:1px solid rgba(28,42,78,.28)}
+.amostra.tecido{
+  border-radius:5px;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 3px),
+    var(--cor);
+}
+.amostra.xadrez{
+  border-radius:5px;
+  background:
+    linear-gradient(90deg,var(--cor2) 50%,transparent 50%) 0 0/10px 10px,
+    linear-gradient(0deg,var(--cor2) 50%,transparent 50%) 0 0/10px 10px,
+    #F1ECDF;
+}
+.amostra.moldura{border-radius:2px;background:var(--folha);border:6px solid var(--cor);box-shadow:0 0 0 1px rgba(28,42,78,.28)}
+.traco{flex:none;width:30px;height:24px;display:flex;align-items:center}
+.traco::before{content:"";display:block;width:100%;height:var(--esp);border-radius:99px;background:var(--tinta)}
+
+/* Foto */
+.oculto{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.botao{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:10px 18px;
+  border:1.5px solid var(--tinta);
+  border-radius:10px;
+  background:var(--tinta);
+  color:#fff;
+  font:600 16px/1.2 var(--corpo);
+  text-decoration:none;
+  cursor:pointer;
+}
+.botao.claro{background:var(--folha);color:var(--tinta)}
+.botao:hover{filter:brightness(1.12)}
+.botao.claro:hover{filter:none;border-color:var(--grafite)}
+.oculto:focus-visible + .botao{outline:3px solid var(--margem);outline-offset:2px}
+.foto-linha{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.editor{margin:0 0 4px}
+.rotulo-campo{margin:0 0 6px;font-weight:600;font-size:14px;color:var(--tinta)}
+.recorte{
+  position:relative;
+  display:inline-block;
+  max-width:100%;
+  line-height:0;
+  overflow:hidden;
+  border:1.5px solid var(--borda);
+  border-radius:8px;
+  background:var(--folha);
+}
+.recorte img{display:block;max-width:100%;max-height:40vh;width:auto;height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
+.caixa{
+  position:absolute;
+  border:2px solid #fff;
+  box-shadow:0 0 0 9999px rgba(28,42,78,.58);
+  cursor:move;
+  touch-action:none;
+}
+.caixa:focus-visible{outline:3px solid var(--margem);outline-offset:-5px}
+.alca{position:absolute;width:36px;height:36px;touch-action:none}
+.alca::before{content:"";position:absolute;width:18px;height:18px;border:0 solid #fff}
+.alca[data-c="nw"]{left:-2px;top:-2px;cursor:nwse-resize}
+.alca[data-c="nw"]::before{left:0;top:0;border-left-width:5px;border-top-width:5px}
+.alca[data-c="ne"]{right:-2px;top:-2px;cursor:nesw-resize}
+.alca[data-c="ne"]::before{right:0;top:0;border-right-width:5px;border-top-width:5px}
+.alca[data-c="sw"]{left:-2px;bottom:-2px;cursor:nesw-resize}
+.alca[data-c="sw"]::before{left:0;bottom:0;border-left-width:5px;border-bottom-width:5px}
+.alca[data-c="se"]{right:-2px;bottom:-2px;cursor:nwse-resize}
+.alca[data-c="se"]::before{right:0;bottom:0;border-right-width:5px;border-bottom-width:5px}
+.dica-recorte{margin:6px 0 12px;font-size:13.5px;line-height:1.4;color:var(--grafite);max-width:56ch}
+.dicas{margin:12px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--grafite)}
+.dicas li{margin:2px 0}
+.erro{margin:8px 0 0;color:#A32218;font-weight:600;font-size:14px}
+.erro:empty{display:none}
+.sigilo{margin:10px 0 0;font-size:13px;color:var(--grafite)}
+
+/* Dados */
+.campos{display:grid;gap:12px;max-width:520px}
+.campo label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.campo input,.campo textarea,.campo select{
+  width:100%;
+  padding:11px 12px;
+  border:1.5px solid var(--borda);
+  border-radius:10px;
+  background:var(--folha);
+  color:var(--tinta);
+  font:400 16px/1.4 var(--corpo);
+}
+.campo textarea{min-height:88px;resize:vertical}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.dupla .campo{min-width:0}
+.entrega{margin:6px 0 2px}
+.entrega legend{margin-bottom:8px;font-family:var(--display);font-size:16px}
+.aviso-cep{margin:-4px 0 0;font-size:13px;font-weight:600;color:var(--grafite)}
+.aviso-cep:empty{display:none}
+
+/* Tela de revisão: ocupa a tela toda no celular e vira uma caixa no computador */
+.revisao{
+  width:min(580px,100%);
+  max-width:100%;
+  height:100%;
+  max-height:100%;
+  margin:auto;
+  padding:0;
+  border:0;
+  background:var(--folha);
+  color:var(--tinta);
+}
+.revisao[open]{display:flex;flex-direction:column}
+.revisao::backdrop{background:rgba(28,42,78,.55)}
+.revisao-topo{padding:16px 18px 12px;border-bottom:1px solid var(--borda)}
+.revisao-topo h3{margin:0 0 4px;font-family:var(--display);font-size:20px}
+.revisao-topo p{margin:0;font-size:14px;color:var(--grafite)}
+.revisao-miolo{flex:1;min-height:0;overflow-y:auto;padding:14px 18px;background:var(--papel)}
+.revisao-pe{padding:12px 18px 16px;border-top:1px solid var(--borda)}
+.revisao-pe .acoes{margin-top:0}
+.revisao-pe p{margin:10px 0 0;font-size:14px}
+.revisao-pe .elo{margin-top:8px}
+@media (min-width:640px){
+  .revisao{height:auto;max-height:94vh;border:1.5px solid var(--tinta);border-radius:14px}
+}
+.revisao textarea{
+  width:100%;
+  min-height:210px;
+  padding:10px 12px;
+  border:1px solid var(--borda);
+  border-radius:8px;
+  background:var(--papel);
+  color:var(--tinta);
+  font:400 14.5px/1.5 var(--corpo);
+  resize:vertical;
+}
+.cartao{
+  display:block;
+  width:100%;
+  height:auto;
+  border:1.5px solid var(--borda);
+  border-radius:10px;
+  background:var(--folha);
+}
+.em-texto{margin-top:14px;font-size:14px}
+.em-texto summary{cursor:pointer;font-weight:600;color:var(--tinta)}
+.em-texto textarea{margin-top:10px}
+.em-texto .elo{margin-top:8px}
+.situacao{font-weight:600;color:var(--tinta) !important}
+.situacao:empty{display:none}
+
+@media (min-width:900px){
+  :root{--recuo:64px}
+  .oficina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start}
+  .passos{order:1}
+  .palco{
+    order:2;
+    top:20px;
+    margin:26px 0 0;
+    padding:20px;
+    background:var(--folha);
+    border:1.5px solid var(--borda);
+    border-radius:14px;
+  }
+  .palco canvas{max-height:min(60vh,540px)}
+  #palco3d{max-height:min(60vh,540px)}
+  .recorte img{max-height:min(64vh,620px)}
+  .etiqueta{left:0;top:0}
+  .num{font-size:30px;top:21px}
+  h2{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <p class="aviso">Protótipo para aprovação. Os tons das cores desta página são aproximados.</p>
+
+  <header class="topo">
+    <span class="marca">Expressão Manual</span>
+    <a class="arroba" href="https://www.instagram.com/expressaomanual.arte/" target="_blank" rel="noopener">@expressaomanual.arte</a>
+  </header>
+
+  <section class="abertura">
+    <h1>A primeira escrita da criança, bordada em um quadro.</h1>
+    <p>Mande a foto do nome do jeito que ela escreveu. Escolha a cor da linha, o tecido do fundo e a moldura. O quadro mostra como fica antes de você pedir.</p>
+  </section>
+
+  <main class="oficina">
+
+    <section class="palco" aria-label="Prévia do quadro">
+      <figure>
+        <div id="palco3d" hidden></div>
+        <canvas id="quadro" width="1200" height="900" role="img" aria-label="Prévia do quadro"></canvas>
+        <span class="etiqueta" id="etiqueta">Escrita de exemplo</span>
+      </figure>
+      <p class="giro" id="dica3d" hidden>
+        <span>Arraste o quadro para girar.</span>
+        <button type="button" class="elo" id="frente">Ver de frente</button>
+        <button type="button" class="elo" id="tras">Ver por trás</button>
+      </p>
+      <p class="legenda" id="legenda" aria-live="polite"></p>
+      <p class="ressalva">A prévia é uma simulação. O bordado acompanha o traço da criança.</p>
+    </section>
+
+    <div class="passos">
+
+      <section class="passo" aria-labelledby="t1">
+        <span class="num" aria-hidden="true">1</span>
+        <h2 id="t1">A escrita</h2>
+        <p>Envie a foto do nome escrito pela criança. O traço dela aparece bordado no quadro.</p>
+        <div class="editor" id="editor" hidden>
+          <p class="rotulo-campo" id="rotuloRecorte">Deixe só o nome dentro do retângulo</p>
+          <div class="recorte" id="recorte">
+            <img id="fotoGrande" alt="Foto enviada">
+            <div class="caixa" id="caixa" tabindex="0" role="group" aria-labelledby="rotuloRecorte" aria-describedby="dicaRecorte">
+              <span class="alca" data-c="nw"></span><span class="alca" data-c="ne"></span><span class="alca" data-c="sw"></span><span class="alca" data-c="se"></span>
+            </div>
+          </div>
+          <p class="dica-recorte" id="dicaRecorte">Arraste o retângulo para mover e os cantos para ajustar. Não precisa ser exato: pode sobrar papel e fundo em volta do nome, que a página tira sozinha.</p>
+        </div>
+        <p class="erro" id="erroFoto" role="alert"></p>
+        <div class="foto-linha">
+          <input class="oculto" type="file" id="foto" accept="image/*">
+          <label class="botao" for="foto" id="rotuloFoto">Escolher foto</label>
+        </div>
+        <ul class="dicas">
+          <li>Papel claro e escrita escura, a lápis forte ou caneta.</li>
+          <li>Pode ser folha de caderno: a página tira as linhas.</li>
+          <li>Foto de frente, sem sombra em cima do nome.</li>
+          <li>Se a folha tiver outras coisas escritas, você marca só o nome depois de enviar.</li>
+        </ul>
+        <p class="sigilo">A foto fica no seu aparelho. Ela só sai dele quando você a envia na conversa.</p>
+      </section>
+
+      <section class="passo" aria-labelledby="t3">
+        <span class="num" aria-hidden="true">2</span>
+        <h2 id="t3">A cor da linha</h2>
+        <p>A cor do nome bordado. O bordado é feito em relevo: o traço se levanta do tecido.</p>
+        <div class="grupo" id="g-linha" role="radiogroup" aria-labelledby="t3"></div>
+      </section>
+
+      <section class="passo" aria-labelledby="t4">
+        <span class="num" aria-hidden="true">3</span>
+        <h2 id="t4">O tecido do fundo</h2>
+        <p>O pano que forra o fundo do quadro. O nome vai bordado em um retalho cru por cima.</p>
+        <div class="grupo" id="g-tecido" role="radiogroup" aria-labelledby="t4"></div>
+      </section>
+
+      <section class="passo" aria-labelledby="t5">
+        <span class="num" aria-hidden="true">4</span>
+        <h2 id="t5">A moldura</h2>
+        <p>Todo quadro mede 15 × 21 cm e tem vidro na frente, para perpetuar a escrita. Você escolhe a cor da moldura e onde ele vai ficar.</p>
+        <fieldset>
+          <legend>Cor</legend>
+          <div class="grupo" id="g-moldura"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Onde vai ficar</legend>
+          <div class="grupo" id="g-apoio"></div>
+        </fieldset>
+      </section>
+
+      <section class="passo" aria-labelledby="t6">
+        <span class="num" aria-hidden="true">5</span>
+        <h2 id="t6">O pedido</h2>
+        <p>Preencha os seus dados e revise o pedido. Depois você o envia na conversa do Instagram, junto com a foto.</p>
+        <form id="form" novalidate>
+          <div class="campos">
+            <div class="campo">
+              <label for="cliente">Nome completo</label>
+              <input type="text" id="cliente" autocomplete="name">
+            </div>
+            <div class="campo">
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14">
+            </div>
+            <div class="campo">
+              <label for="celular">Celular com DDD</label>
+              <input type="tel" id="celular" autocomplete="tel-national" placeholder="(00) 00000-0000" maxlength="15">
+            </div>
+            <div class="campo">
+              <label for="arroba">Seu @ no Instagram</label>
+              <input type="text" id="arroba" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@seuperfil" maxlength="31">
+            </div>
+            <fieldset class="entrega">
+              <legend>Endereço para o envio</legend>
+              <div class="campos">
+                <div class="dupla">
+                  <div class="campo">
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+                  </div>
+                  <div class="campo">
+                    <label for="uf">Estado</label>
+                    <select id="uf" autocomplete="address-level1">
+                      <option value="">Escolha</option>
+                      <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option>
+                      <option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option>
+                      <option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="aviso-cep" id="avisoCep" aria-live="polite">Escreva o CEP e a página preenche o endereço.</p>
+                <div class="campo">
+                  <label for="cidade">Cidade</label>
+                  <input type="text" id="cidade" autocomplete="address-level2">
+                </div>
+                <div class="campo">
+                  <label for="bairro">Bairro</label>
+                  <input type="text" id="bairro" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rua">Rua</label>
+                  <input type="text" id="rua" autocomplete="off">
+                </div>
+                <div class="dupla">
+                  <div class="campo">
+                    <label for="numero">Número</label>
+                    <input type="text" id="numero" autocomplete="off" maxlength="12">
+                  </div>
+                  <div class="campo">
+                    <label for="complemento">Complemento (opcional)</label>
+                    <input type="text" id="complemento" autocomplete="off" placeholder="Apto, bloco" maxlength="60">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+            <div class="campo">
+              <label for="crianca">Nome da criança (opcional)</label>
+              <input type="text" id="crianca" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="obs">Observações (opcional)</label>
+              <textarea id="obs" placeholder="Data em que ela escreveu, para quem é o presente, prazo que você precisa"></textarea>
+            </div>
+          </div>
+          <p class="sigilo">O nome, o CPF, o celular, o @ e o endereço vão escritos no cartão do pedido, para o cadastro e o envio. A página não guarda esses dados. Só o CEP é consultado num serviço público de CEPs, para preencher o endereço.</p>
+          <p class="erro" id="erroPedido" role="alert"></p>
+          <div class="acoes">
+            <button class="botao" type="submit" id="montar">Revisar pedido</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- A tela de revisão: primeiro a pessoa confere o cartão; só depois de confirmar aparecem os botões de enviar. -->
+  <dialog class="revisao" id="revisao" aria-labelledby="tRevisao">
+    <div class="revisao-topo">
+      <h3 id="tRevisao">Revise o seu pedido</h3>
+      <p id="textoRevisao"></p>
+    </div>
+    <div class="revisao-miolo" id="miolo">
+      <img class="cartao" id="cartao" alt="">
+      <details class="em-texto" id="emTexto">
+        <summary>Ver o pedido em texto</summary>
+        <textarea id="texto" readonly aria-label="Texto do pedido"></textarea>
+        <button type="button" class="elo" id="copiarTexto">Copiar o texto</button>
+        <p class="situacao" id="situacaoTexto" aria-live="polite"></p>
+      </details>
+    </div>
+    <div class="revisao-pe">
+      <div class="acoes" id="passoRevisar">
+        <button class="botao" type="button" id="confirmar">Está certo, finalizar</button>
+        <button class="botao claro" type="button" id="corrigir">Voltar e corrigir</button>
+      </div>
+      <div id="passoEnviar" hidden>
+        <div class="acoes">
+          <button class="botao" type="button" id="compartilhar" hidden>Enviar o pedido</button>
+          <button class="botao" type="button" id="copiar">Copiar pedido</button>
+          <a class="botao claro" href="https://ig.me/m/expressaomanual.arte" target="_blank" rel="noopener">Abrir conversa no Instagram</a>
+        </div>
+        <p class="situacao" id="situacao" aria-live="polite"></p>
+        <button type="button" class="elo" id="corrigir2">Voltar e corrigir</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Catálogo definido em 18/12/2026: linha, relevo, tecido, moldura, tamanho e vidro.
+// Os tons das cores são aproximados. Cada opção é uma linha.
+const OPCOES = {
+  // Só o relevo médio: é o diferencial da peça. Não é escolha do cliente.
+  relevo: [
+    {id:'medio', nome:'Médio', esp:2.6, borrao:6, desce:3}
+  ],
+  linha: [
+    {id:'azul', nome:'Azul-escuro',     cor:'#1F2C55'},
+    {id:'rosa', nome:'Vermelho rosado', cor:'#D5475F'}
+  ],
+  tecido: [
+    {id:'xadrez-azul',     nome:'Xadrez azul',     cor:'#2F4FA0', xadrez:true},
+    {id:'xadrez-vermelho', nome:'Xadrez vermelho', cor:'#C23A32', xadrez:true}
+
+  ],
+  moldura: [
+    {id:'branca', nome:'Branca', cor:'#F4F2EE'},
+    {id:'freijo', nome:'Freijó', cor:'#B88A5B', madeira:true}
+  ],
+  // Tamanho único, com o quadro deitado: 21 cm de largura por 15 cm de altura.
+  tamanho: [
+    {id:'15x21', nome:'15 × 21 cm', w:21, h:15}
+  ],
+  // Todo quadro leva vidro na frente.
+  vidro: [
+    {id:'com', nome:'Com vidro'}
+  ],
+  apoio: [
+    {id:'parede',  nome:'Pendurar na parede', curto:'para pendurar na parede'},
+    {id:'estante', nome:'Apoiar na estante',  curto:'para apoiar na estante'}
+  ]
+};
+const RETALHO = '#E7DCC6';   // retalho cru onde o nome é bordado
+const COR_MIN = 16;          // acima disso a tinta tem cor (serve só para o palpite de onde está o nome)
+const FACE = 1.15, FUNDURA = 3.2;   // moldura caixa, em cm: largura da frente e profundidade
+
+const estado = {
+  relevo:'medio', linha:'azul', tecido:'xadrez-azul',
+  moldura:'branca', tamanho:'15x21', vidro:'com', apoio:'parede',
+  cliente:'', cpf:'', celular:'', arroba:'',
+  cep:'', uf:'', cidade:'', bairro:'', rua:'', numero:'', complemento:'',
+  crianca:'', obs:''
+};
+
+let imagem = null;     // a foto enviada, inteira
+let ret = { x:.07, y:.07, w:.86, h:.86 };   // retângulo do nome, em fração da foto
+let foto = null;       // leitura do que está dentro do retângulo
+let mascara = null;    // o traço, recortado
+let exemplo = true;
+let pedidoAberto = false;
+let cena = null;       // o quadro em 3D, quando o aparelho permite
+
+const $ = id => document.getElementById(id);
+const escolhido = chave => OPCOES[chave].find(o => o.id === estado[chave]) || OPCOES[chave][0];
+const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const entre = (v, a, b) => Math.min(b, Math.max(a, v));
+const limparSituacao = () => { $('situacao').textContent = ''; $('situacaoTexto').textContent = ''; };
+let esperaCartao = 0;   // o cartão é redesenhado um instante depois de a pessoa parar de digitar
+
+/* ---------- Dados de cadastro ---------- */
+const CAMPOS = ['cliente', 'cpf', 'celular', 'arroba', 'cep', 'uf', 'cidade', 'bairro', 'rua', 'numero', 'complemento', 'crianca', 'obs'];
+const soDigitos = (v, n) => v.replace(/\D/g, '').slice(0, n);
+function formatarCpf(v) {
+  const d = soDigitos(v, 11);
+  return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join('.') + (d.length > 9 ? '-' + d.slice(9) : '');
+}
+function formatarCelular(v) {
+  const d = soDigitos(v, 11);
+  if (d.length < 3) return d;
+  const meio = d.length > 10 ? 7 : 6;
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, meio) + (d.length > meio ? '-' + d.slice(meio) : '');
+}
+// Os dois últimos números do CPF são calculados a partir dos nove primeiros: serve para pegar erro de digitação.
+function cpfValido(v) {
+  const d = soDigitos(v, 11);
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (const n of [9, 10]) {
+    let soma = 0;
+    for (let i = 0; i < n; i++) soma += +d[i] * (n + 1 - i);
+    if (soma * 10 % 11 % 10 !== +d[n]) return false;
+  }
+  return true;
+}
+const arrobaLimpa = v => v.trim().replace(/^@+/, '');
+function formatarCep(v) {
+  const d = soDigitos(v, 8);
+  return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+}
+// O estado sai dos cinco primeiros números do CEP, sem consultar ninguém.
+const FAIXAS_UF = [
+  [1000, 19999, 'SP'], [20000, 28999, 'RJ'], [29000, 29999, 'ES'], [30000, 39999, 'MG'], [40000, 48999, 'BA'],
+  [49000, 49999, 'SE'], [50000, 56999, 'PE'], [57000, 57999, 'AL'], [58000, 58999, 'PB'], [59000, 59999, 'RN'],
+  [60000, 63999, 'CE'], [64000, 64999, 'PI'], [65000, 65999, 'MA'], [66000, 68899, 'PA'], [68900, 68999, 'AP'],
+  [69000, 69299, 'AM'], [69300, 69399, 'RR'], [69400, 69899, 'AM'], [69900, 69999, 'AC'], [70000, 72799, 'DF'],
+  [72800, 72999, 'GO'], [73000, 73699, 'DF'], [73700, 76799, 'GO'], [76800, 76999, 'RO'], [77000, 77999, 'TO'],
+  [78000, 78899, 'MT'], [79000, 79999, 'MS'], [80000, 87999, 'PR'], [88000, 89999, 'SC'], [90000, 99999, 'RS']
+];
+function ufDoCep(digitos) {
+  const n = +digitos.slice(0, 5), faixa = FAIXAS_UF.find(f => n >= f[0] && n <= f[1]);
+  return faixa ? faixa[2] : '';
+}
+
+// Com o CEP completo, a página pergunta o endereço ao ViaCEP (serviço público de CEPs) e preenche
+// estado, cidade, bairro e rua. Onde a consulta não passa, fica só o estado e a pessoa escreve o resto.
+let cepBuscado = '', vezDoCep = 0;
+const poeCampo = (campo, valor) => { estado[campo] = valor; $(campo).value = valor; };
+async function buscarCep() {
+  const d = soDigitos(estado.cep, 8), aviso = $('avisoCep');
+  if (d.length < 8) { cepBuscado = ''; vezDoCep++; aviso.textContent = ''; return; }
+  if (d === cepBuscado) return;
+  cepBuscado = d;
+  const vez = ++vezDoCep, uf = ufDoCep(d);
+  if (uf) poeCampo('uf', uf);
+  aviso.textContent = 'Buscando o endereço…';
+  let r = null;
+  try {
+    const corte = new AbortController(), relogio = setTimeout(() => corte.abort(), 7000);
+    const resposta = await fetch('https://viacep.com.br/ws/' + d + '/json/', { signal: corte.signal });
+    clearTimeout(relogio);
+    r = await resposta.json();
+  } catch {
+    r = null;
+  }
+  if (vez !== vezDoCep) return;
+  if (!r) { aviso.textContent = 'Não consegui buscar o endereço por aqui. Preencha os campos abaixo.'; return; }
+  if (r.erro) { aviso.textContent = 'Não achei esse CEP. Confira os números ou preencha o endereço abaixo.'; return; }
+  const texto = v => typeof v === 'string' ? v.trim().slice(0, 120) : '';
+  if (OPCOES_UF.includes(texto(r.uf))) poeCampo('uf', texto(r.uf));
+  if (texto(r.localidade)) poeCampo('cidade', texto(r.localidade));
+  if (texto(r.bairro)) poeCampo('bairro', texto(r.bairro));
+  const rua = texto(r.logradouro);
+  if (!rua) { aviso.textContent = 'Cidade preenchida pelo CEP. Escreva o bairro e a rua.'; return; }
+  poeCampo('rua', rua);
+  aviso.textContent = 'Endereço preenchido pelo CEP. Falta só o número e, se tiver, o complemento.';
+  // Leva a pessoa para o número, a não ser que ela já esteja escrevendo em outro campo.
+  if ([$('cep'), $('uf'), document.body].includes(document.activeElement)) {
+    $('numero').focus();
+  }
+}
+const OPCOES_UF = [...new Set(FAIXAS_UF.map(f => f[2]))];
+
+// Duas linhas: a rua com o número e o complemento, e o bairro, a cidade e o CEP.
+const endereco = () => [
+  estado.rua.trim() + ', ' + estado.numero.trim() + (estado.complemento.trim() ? ', ' + estado.complemento.trim() : ''),
+  [estado.bairro.trim(), estado.cidade.trim() + '/' + estado.uf, 'CEP ' + estado.cep].join(' · ')
+];
+const hexParaRgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+
+/* ---------- Opções ---------- */
+function montarGrupo(chave, tipo) {
+  const alvo = $('g-' + chave);
+  alvo.textContent = '';
+  for (const o of OPCOES[chave]) {
+    const id = chave + '-' + o.id;
+    const rotulo = document.createElement('label');
+    rotulo.className = 'opcao';
+    rotulo.htmlFor = id;
+    const entrada = document.createElement('input');
+    entrada.type = 'radio';
+    entrada.name = chave;
+    entrada.id = id;
+    entrada.value = o.id;
+    entrada.checked = estado[chave] === o.id;
+    entrada.addEventListener('change', () => { estado[chave] = o.id; atualizar(); });
+    rotulo.append(entrada);
+    if (tipo === 'relevo') {
+      rotulo.classList.add('larga');
+      const t = document.createElement('span');
+      t.className = 'traco';
+      t.style.setProperty('--esp', o.visual);
+      rotulo.append(t);
+    } else if (o.cor) {
+      const a = document.createElement('span');
+      const classe = o.xadrez ? 'xadrez' : tipo;
+      a.className = 'amostra' + (classe ? ' ' + classe : '');
+      a.style.setProperty('--cor', o.cor);
+      if (o.xadrez) a.style.setProperty('--cor2', hexParaRgba(o.cor, .55));
+      rotulo.append(a);
+    } else {
+      rotulo.classList.add('so-texto');
+    }
+    const texto = document.createElement('span');
+    const nome = document.createElement('b');
+    nome.textContent = o.nome;
+    texto.append(nome);
+    if (o.desc) { const d = document.createElement('small'); d.textContent = o.desc; texto.append(d); }
+    rotulo.append(texto);
+    alvo.append(rotulo);
+  }
+}
+
+/* ---------- Escrita de exemplo ---------- */
+function mascaraDeExemplo() {
+  const c = tela(820, 420), x = c.getContext('2d');
+  x.strokeStyle = '#fff';
+  x.lineWidth = 17;
+  x.lineCap = 'round';
+  x.lineJoin = 'round';
+  const risco = pts => {
+    x.beginPath();
+    x.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+      const mx = (ax + bx) / 2 + (i % 2 ? 7 : -6), my = (ay + by) / 2 + (i % 2 ? -5 : 6);
+      x.quadraticCurveTo(mx, my, bx, by);
+    }
+    x.stroke();
+  };
+  risco([[70, 70], [82, 340], [220, 326]]);            // L
+  risco([[330, 96], [318, 338]]);                      // I
+  risco([[455, 350], [556, 62], [690, 334]]);          // A
+  risco([[492, 236], [640, 220]]);                     // travessa do A
+  return c;
+}
+
+/* ---------- Leitura da foto ---------- */
+function abrirImagem(arquivo) {
+  return new Promise((ok, falha) => {
+    const url = URL.createObjectURL(arquivo);
+    const im = new Image();
+    im.onload = () => ok({ im, url });
+    im.onerror = () => { URL.revokeObjectURL(url); falha(new Error('imagem')); };
+    im.src = url;
+  });
+}
+
+function otsu(hist, total) {
+  let soma = 0;
+  for (let i = 0; i < 256; i++) soma += i * hist[i];
+  let somaB = 0, pesoB = 0, melhor = 0, corte = 0;
+  for (let i = 0; i < 256; i++) {
+    pesoB += hist[i];
+    if (!pesoB) continue;
+    const pesoF = total - pesoB;
+    if (!pesoF) break;
+    somaB += i * hist[i];
+    const dif = somaB / pesoB - (soma - somaB) / pesoF;
+    const v = pesoB * pesoF * dif * dif;
+    if (v > melhor) { melhor = v; corte = i; }
+  }
+  return corte;
+}
+
+// Lê um pedaço da foto e compara cada ponto com o papel em volta. Guarda quanto o ponto é
+// mais escuro que o papel (dif) e quanto a tinta dele tem cor própria (cor).
+function lerRecorte(im, r, maxLado, peloCentro) {
+  const W0 = im.naturalWidth, H0 = im.naturalHeight;
+  const sx = r.x * W0, sy = r.y * H0, sw = Math.max(2, r.w * W0), sh = Math.max(2, r.h * H0);
+  const esc = Math.min(2, maxLado / Math.max(sw, sh));
+  const w = Math.max(2, Math.round(sw * esc)), h = Math.max(2, Math.round(sh * esc));
+  const c = tela(w, h), x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+  const px = x.getImageData(0, 0, w, h).data;
+
+  // O papel: o tom mais claro de cada bloco, alargado para cobrir traço grosso e depois suavizado.
+  const bloco = Math.max(6, Math.round(Math.max(w, h) / 40));
+  const gw = Math.ceil(w / bloco), gh = Math.ceil(h / bloco);
+  //         "Mais claro" aqui é o tom que só 20% dos pontos do bloco superam: um ponto de brilho
+  //         isolado ou o ruído da foto não contam como papel.
+  let g = new Uint8ClampedArray(gw * gh * 4);
+  const tons = new Uint16Array(gw * gh * 768), quantos = new Uint16Array(gw * gh);
+  for (let y = 0; y < h; y++) {
+    const linha = ((y / bloco) | 0) * gw;
+    for (let xx = 0; xx < w; xx++) {
+      const j = (y * w + xx) * 4, k = linha + ((xx / bloco) | 0), b = k * 768;
+      tons[b + px[j]]++;
+      tons[b + 256 + px[j + 1]]++;
+      tons[b + 512 + px[j + 2]]++;
+      quantos[k]++;
+    }
+  }
+  //         Bloco "misto": tem um pouco de coisa bem mais clara que o resto (beira do papel sobre mesa clara).
+  const misto = new Uint8Array(gw * gh);
+  for (let k = 0; k < gw * gh; k++) {
+    const alvo = quantos[k] * .2, raro = quantos[k] * .03;
+    for (let canal = 0; canal < 3; canal++) {
+      const b = k * 768 + canal * 256;
+      let v = 255, soma = tons[b + 255], claro = -1;
+      while (v > 0 && soma < alvo) {
+        if (claro < 0 && soma >= raro) claro = v;
+        soma += tons[b + --v];
+      }
+      if (claro < 0) claro = v;
+      g[k * 4 + canal] = v;
+      if (claro - v > 28) misto[k] = 1;
+    }
+  }
+  //         Dentro do retângulo do nome, o papel é o que está no meio dele: o tom do papel sai dali e
+  //         vale também para a beirada, onde aparece o fundo.
+  const doCentro = peloCentro ? papelDoCentro(g, gw, gh, misto) : null;
+  if (doCentro) g = doCentro;
+  for (let passada = 0; passada < (doCentro ? 0 : 3); passada++) {
+    const n = new Uint8ClampedArray(g.length);
+    for (let gy = 0; gy < gh; gy++) {
+      for (let gx = 0; gx < gw; gx++) {
+        let r0 = 0, g0 = 0, b0 = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          const yy = gy + dy;
+          if (yy < 0 || yy >= gh) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            const xx = gx + dx;
+            if (xx < 0 || xx >= gw) continue;
+            const k = (yy * gw + xx) * 4;
+            if (g[k] > r0) r0 = g[k];
+            if (g[k + 1] > g0) g0 = g[k + 1];
+            if (g[k + 2] > b0) b0 = g[k + 2];
+          }
+        }
+        const k = (gy * gw + gx) * 4;
+        n[k] = r0; n[k + 1] = g0; n[k + 2] = b0; n[k + 3] = 255;
+      }
+    }
+    g = n;
+  }
+  const grade = tela(gw, gh);
+  grade.getContext('2d').putImageData(new ImageData(g, gw, gh), 0, 0);
+  const fundo = tela(w, h), fx = fundo.getContext('2d', { willReadFrequently: true });
+  fx.imageSmoothingEnabled = true;
+  fx.imageSmoothingQuality = 'high';
+  fx.drawImage(grade, 0, 0, gw * bloco, gh * bloco);
+  const fp = fx.getImageData(0, 0, w, h).data;
+
+  const dif = new Uint8ClampedArray(w * h), cor = new Uint8ClampedArray(w * h), sobe = new Uint8ClampedArray(w * h);
+  const hist = new Uint32Array(256);
+  for (let i = 0, j = 0; i < dif.length; i++, j += 4) {
+    const dr = fp[j] - px[j], dg = fp[j + 1] - px[j + 1], db = fp[j + 2] - px[j + 2];
+    // A maior queda entre os três canais: pega também tinta clara e colorida, como o amarelo.
+    const d = Math.max(0, dr, dg, db);
+    dif[i] = d;
+    sobe[i] = Math.max(0, -dr, -dg, -db);   // quanto o ponto é mais claro que o papel
+    hist[dif[i]]++;
+    if (d > 8) {
+      // Tinta preta escurece o papel por igual; tinta colorida puxa para outra direção.
+      const br = fp[j] + 1, bg = fp[j + 1] + 1, bb = fp[j + 2] + 1;
+      const nd = Math.hypot(dr, dg, db), nb = Math.hypot(br, bg, bb);
+      cor[i] = (1 - (dr * br + dg * bg + db * bb) / (nd * nb)) * 1000;
+    }
+  }
+  return { w, h, dif, cor, sobe, px, fp, bloco, corte: otsu(hist, dif.length), alcance: bloco * 3.5, peloCentro: !!doCentro };
+}
+
+// O tom do papel em cada bloco, partindo do meio do retângulo: vale como papel o bloco parecido com o
+// do meio e ligado a ele; os outros (fundo, mesa, outro papel) recebem o tom do papel mais próximo.
+function papelDoCentro(g, gw, gh, misto) {
+  const n = gw * gh;
+  const x0 = Math.floor(gw * .25), x1 = Math.max(x0 + 1, Math.ceil(gw * .75));
+  const y0 = Math.floor(gh * .2), y1 = Math.max(y0 + 1, Math.ceil(gh * .8));
+  const canais = [[], [], []];
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) for (let c = 0; c < 3; c++) canais[c].push(g[(y * gw + x) * 4 + c]);
+  const ref = canais.map(v => v.sort((a, b) => a - b)[v.length >> 1]);
+  const longe = (k, r, v, b) => Math.max(Math.abs(g[k * 4] - r), Math.abs(g[k * 4 + 1] - v), Math.abs(g[k * 4 + 2] - b));
+  const papel = new Uint8Array(n), fila = [];
+  let centrais = 0;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const k = y * gw + x;
+      centrais++;
+      if (!misto[k] && longe(k, ref[0], ref[1], ref[2]) < 40) { papel[k] = 1; fila.push(k); }
+    }
+  }
+  if (fila.length < centrais * .3) return null;
+  for (let p = 0; p < fila.length; p++) {
+    const k = fila[p], cx = k % gw, cy = (k / gw) | 0;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+        const nk = ny * gw + nx;
+        if (papel[nk] || misto[nk] || longe(nk, ref[0], ref[1], ref[2]) >= 90) continue;
+        if (longe(nk, g[k * 4], g[k * 4 + 1], g[k * 4 + 2]) >= 28) continue;
+        papel[nk] = 1;
+        fila.push(nk);
+      }
+    }
+  }
+  const campo = preencher(new Uint8ClampedArray(g), papel, gw, gh);
+  for (let k = 0; k < n; k++) campo[k * 4 + 3] = 255;
+  return campo;
+}
+
+// Completa os blocos sem valor com a média dos vizinhos que já têm, de fora para dentro.
+function preencher(v, tem, gw, gh) {
+  let faltam = 0;
+  for (let k = 0; k < gw * gh; k++) if (!tem[k]) faltam++;
+  while (faltam > 0) {
+    const antes = v.slice(), tinha = tem.slice();
+    let mudou = false;
+    for (let cy = 0; cy < gh; cy++) {
+      for (let cx = 0; cx < gw; cx++) {
+        const k = cy * gw + cx;
+        if (tinha[k]) continue;
+        let r = 0, g0 = 0, b = 0, q = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = cx + dx, ny = cy + dy;
+            if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+            const nk = ny * gw + nx;
+            if (!tinha[nk]) continue;
+            r += antes[nk * 4]; g0 += antes[nk * 4 + 1]; b += antes[nk * 4 + 2]; q++;
+          }
+        }
+        if (!q) continue;
+        v[k * 4] = r / q; v[k * 4 + 1] = g0 / q; v[k * 4 + 2] = b / q; v[k * 4 + 3] = 255;
+        tem[k] = 1;
+        faltam--;
+        mudou = true;
+      }
+    }
+    if (!mudou) break;
+  }
+  return v;
+}
+
+// O contorno do papel: o menor contorno sem reentrâncias que abraça tudo o que tem o tom do papel.
+// Devolve, para cada linha da imagem, de onde até onde vai o papel. O que fica de fora é fundo.
+function contornoDoPapel(f) {
+  const { w, h, dif, sobe } = f, n = w * h;
+  const rotulo = new Int32Array(n), pilha = new Int32Array(n), areas = [0];
+  const ehPapel = i => dif[i] <= 20 && sobe[i] <= 30;
+  let maior = 0;
+  for (let s = 0; s < n; s++) {
+    if (rotulo[s] || !ehPapel(s)) continue;
+    const r = areas.length;
+    let topo = 0, area = 0;
+    pilha[topo++] = s;
+    rotulo[s] = r;
+    while (topo) {
+      const i = pilha[--topo], x = i % w;
+      area++;
+      if (x > 0 && !rotulo[i - 1] && ehPapel(i - 1)) { rotulo[i - 1] = r; pilha[topo++] = i - 1; }
+      if (x < w - 1 && !rotulo[i + 1] && ehPapel(i + 1)) { rotulo[i + 1] = r; pilha[topo++] = i + 1; }
+      if (i >= w && !rotulo[i - w] && ehPapel(i - w)) { rotulo[i - w] = r; pilha[topo++] = i - w; }
+      if (i < n - w && !rotulo[i + w] && ehPapel(i + w)) { rotulo[i + w] = r; pilha[topo++] = i + w; }
+    }
+    areas.push(area);
+    if (area > maior) maior = area;
+  }
+  let somaPapel = 0;
+  for (let r = 1; r < areas.length; r++) if (areas[r] >= maior * .05) somaPapel += areas[r];
+  if (somaPapel < n * .08) return null;
+  const pts = [];
+  for (let y = 0; y < h; y++) {
+    let a = -1, b = -1;
+    for (let x = 0, i = y * w; x < w; x++, i++) {
+      if (!rotulo[i] || areas[rotulo[i]] < maior * .05) continue;
+      if (a < 0) a = x;
+      b = x;
+    }
+    if (a < 0) continue;
+    pts.push([a, y]);
+    if (b !== a) pts.push([b, y]);
+  }
+  if (pts.length < 3) return null;
+  pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const vira = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const baixo = [], cima = [];
+  for (const p of pts) {
+    while (baixo.length >= 2 && vira(baixo[baixo.length - 2], baixo[baixo.length - 1], p) <= 0) baixo.pop();
+    baixo.push(p);
+  }
+  for (let k = pts.length - 1; k >= 0; k--) {
+    const p = pts[k];
+    while (cima.length >= 2 && vira(cima[cima.length - 2], cima[cima.length - 1], p) <= 0) cima.pop();
+    cima.push(p);
+  }
+  const volta = baixo.slice(0, -1).concat(cima.slice(0, -1));
+  if (volta.length < 3) return null;
+  const xl = new Float32Array(h).fill(w), xr = new Float32Array(h).fill(-1);
+  for (let k = 0; k < volta.length; k++) {
+    const a = volta[k], b = volta[(k + 1) % volta.length];
+    const ya = Math.min(a[1], b[1]), yb = Math.max(a[1], b[1]);
+    for (let y = ya; y <= yb; y++) {
+      const x = a[1] === b[1] ? null : a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]);
+      const e = x === null ? Math.min(a[0], b[0]) : x, d = x === null ? Math.max(a[0], b[0]) : x;
+      if (e < xl[y]) xl[y] = e;
+      if (d > xr[y]) xr[y] = d;
+    }
+  }
+  return { xl, xr };
+}
+
+// Tira o resto do fundo que ficou do lado de dentro do contorno (papel cortado torto, sombra da beirada):
+// parte da beira do contorno e leva os pontos que têm a cor do fundo misturada com a do papel.
+// Vai só até uma distância curta, para não comer uma letra a lápis que encoste na beira.
+function tirarBeirada(f, marca, contorno, de) {
+  const { w, h, dif, px, fp, bloco } = f, { xl, xr } = contorno;
+  const gw = Math.ceil(w / bloco), gh = Math.ceil(h / bloco);
+  const soma = new Float64Array(gw * gh * 3), qt = new Uint32Array(gw * gh);
+  let fora = 0;
+  for (let y = 0; y < h; y++) {
+    const linha = ((y / bloco) | 0) * gw;
+    for (let x = 0, i = y * w; x < w; x++, i++) {
+      if ((x >= xl[y] && x <= xr[y]) || dif[i] <= de) continue;
+      const k = linha + ((x / bloco) | 0), j = i * 4;
+      soma[k * 3] += px[j]; soma[k * 3 + 1] += px[j + 1]; soma[k * 3 + 2] += px[j + 2];
+      qt[k]++;
+      fora++;
+    }
+  }
+  if (fora < 60) return;
+  const fundo = new Uint8ClampedArray(gw * gh * 4), tem = new Uint8Array(gw * gh);
+  for (let k = 0; k < gw * gh; k++) {
+    if (qt[k] < 12) continue;
+    fundo[k * 4] = soma[k * 3] / qt[k]; fundo[k * 4 + 1] = soma[k * 3 + 1] / qt[k]; fundo[k * 4 + 2] = soma[k * 3 + 2] / qt[k];
+    tem[k] = 1;
+  }
+  if (!tem.some(v => v)) return;
+  preencher(fundo, tem, gw, gh);
+  // O ponto "é do fundo" quando a cor dele cai na reta entre o papel e o fundo dali.
+  const doFundo = i => {
+    const x = i % w, y = (i / w) | 0, k = (((y / bloco) | 0) * gw + ((x / bloco) | 0)) * 4, j = i * 4;
+    const vr = fundo[k] - fp[j], vg = fundo[k + 1] - fp[j + 1], vb = fundo[k + 2] - fp[j + 2];
+    const len = vr * vr + vg * vg + vb * vb;
+    if (len < 900) return false;
+    const pr = px[j] - fp[j], pg = px[j + 1] - fp[j + 1], pb = px[j + 2] - fp[j + 2];
+    const t = Math.min(1.15, Math.max(0, (pr * vr + pg * vg + pb * vb) / len));
+    return Math.hypot(pr - t * vr, pg - t * vg, pb - t * vb) < 30;
+  };
+  const dentro = (x, y) => x >= 0 && y >= 0 && x < w && y < h && x >= xl[y] && x <= xr[y];
+  const passo = new Uint16Array(w * h), fila = new Int32Array(w * h);
+  const alcance = Math.round(bloco * 1.6);
+  let fim = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = Math.max(0, Math.ceil(xl[y])); x <= Math.min(w - 1, Math.floor(xr[y])); x++) {
+      const i = y * w + x;
+      if (!marca[i]) continue;
+      let naBeira = false;
+      for (let dy = -1; dy <= 1 && !naBeira; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          if (!dentro(nx, ny)) { naBeira = true; break; }
+        }
+      }
+      if (naBeira && doFundo(i)) { passo[i] = 1; fila[fim++] = i; }
+    }
+  }
+  for (let p = 0; p < fim; p++) {
+    const i = fila[p], x = i % w, y = (i / w) | 0;
+    marca[i] = 0;
+    if (passo[i] >= alcance) continue;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const j = ny * w + nx;
+        if (!marca[j] || passo[j] || !doFundo(j)) continue;
+        passo[j] = passo[i] + 1;
+        fila[fim++] = j;
+      }
+    }
+  }
+}
+
+// Espalha distâncias pela imagem (3 = um ponto da tela na reta, 4 na diagonal), ficando sempre com a menor.
+function espalhar(d, w, h) {
+  for (let y = 0, i = 0; y < h; y++) {
+    for (let x = 0; x < w; x++, i++) {
+      let v = d[i];
+      if (x > 0 && d[i - 1] + 3 < v) v = d[i - 1] + 3;
+      if (y > 0) {
+        if (d[i - w] + 3 < v) v = d[i - w] + 3;
+        if (x > 0 && d[i - w - 1] + 4 < v) v = d[i - w - 1] + 4;
+        if (x < w - 1 && d[i - w + 1] + 4 < v) v = d[i - w + 1] + 4;
+      }
+      d[i] = v;
+    }
+  }
+  for (let y = h - 1, i = w * h - 1; y >= 0; y--) {
+    for (let x = w - 1; x >= 0; x--, i--) {
+      let v = d[i];
+      if (x < w - 1 && d[i + 1] + 3 < v) v = d[i + 1] + 3;
+      if (y < h - 1) {
+        if (d[i + w] + 3 < v) v = d[i + w] + 3;
+        if (x < w - 1 && d[i + w + 1] + 4 < v) v = d[i + w + 1] + 4;
+        if (x > 0 && d[i + w - 1] + 4 < v) v = d[i + w - 1] + 4;
+      }
+      d[i] = v;
+    }
+  }
+  return d;
+}
+
+// Tira as linhas do caderno (a pauta) e, em folha quadriculada, também as de pé. Linha de caderno é reta,
+// fina e atravessa o papel de um lado ao outro; letra nenhuma faz isso. Onde uma letra cruza a linha ou
+// se apoia nela, o risco da letra fica: só sai o trecho que tem a espessura e a cor da linha.
+function tirarLinhas(f, marca, contorno, de) {
+  const { w, h, dif, px, fp } = f;
+  // Linha clara de caderno pode ficar abaixo da régua da tinta: aqui a régua é mais sensível.
+  const fraco = Math.max(10, de * .5);
+  const fina = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const a = contorno ? Math.max(0, Math.ceil(contorno.xl[y])) : 0;
+    const b = contorno ? Math.min(w - 1, Math.floor(contorno.xr[y])) : w - 1;
+    for (let x = a, i = y * w + a; x <= b; x++, i++) if (dif[i] > fraco) fina[i] = 1;
+  }
+  const NT = 105, MEIO = 52, DT = .004, CAP = 30;   // inclinações de -12 a +12 graus
+  let ref = null;   // espessura e cor da primeira linha cheia: a tracejada tem que ser igual a ela
+  // Uma passada procura linhas deitadas (emPe = false) ou em pé (emPe = true). "a" corre ao longo da linha, "b" atravessa.
+  const passada = emPe => {
+    const A = emPe ? h : w, B = emPe ? w : h;
+    if (A < 120) return 0;
+    const pos = (a, b) => emPe ? a * w + b : b * w + a;
+    const noPapel = (a, b) => {
+      if (b < 0 || b >= B) return false;
+      if (!contorno) return true;
+      const x = emPe ? b : a, y = emPe ? a : b;
+      return x >= contorno.xl[y] && x <= contorno.xr[y];
+    };
+    const tem = (a, b) => b >= 0 && b < B && fina[pos(a, b)] === 1;
+    // Acha o risco mais perto de "c" na coluna "a", até "tol" pontos de distância. Devolve [de, até] ou null.
+    const risco = (a, c, tol) => {
+      let b = -1;
+      for (let dd = 0; dd <= tol; dd++) {
+        if (tem(a, c + dd)) { b = c + dd; break; }
+        if (tem(a, c - dd)) { b = c - dd; break; }
+      }
+      if (b < 0) return null;
+      let p0 = b, p1 = b;
+      while (b - p0 < CAP && tem(a, p0 - 1)) p0--;
+      while (p1 - b < CAP && tem(a, p1 + 1)) p1++;
+      return [p0, p1];
+    };
+    // Só conta o ponto de risco fino no sentido que atravessa a linha: mancha e fundo escuro ficam de fora.
+    let total = 0;
+    for (let i = 0; i < w * h; i++) total += fina[i];
+    const pa = new Int32Array(total), pb = new Int32Array(total);
+    let q = 0;
+    for (let a = 0; a < A; a++) {
+      for (let b = 0; b < B; b++) {
+        if (!fina[pos(a, b)]) continue;
+        let fim = b;
+        while (fim + 1 < B && fina[pos(a, fim + 1)]) fim++;
+        if (fim - b + 1 <= 12) for (let c = b; c <= fim; c++) { pa[q] = a; pb[q] = c; q++; }
+        b = fim;
+      }
+    }
+    if (q < A * .35) return 0;
+    // Para cada inclinação, conta os pontos sobre cada reta. Reta com muitos pontos é candidata a linha.
+    const folga = Math.ceil(MEIO * DT * A) + 2, NR = ((B + 2 * folga) >> 1) + 2;
+    const acc = new Uint32Array(NT * NR);
+    for (let k = 0; k < NT; k++) {
+      const t = (k - MEIO) * DT, base = k * NR;
+      for (let j = 0; j < q; j++) acc[base + ((pb[j] - pa[j] * t + folga) >> 1)]++;
+    }
+    const lo = new Int16Array(A), hi = new Int16Array(A), est = new Uint8Array(A), escuro = new Int32Array(A);
+    const desvio = .012 * A + 2;
+    let achadas = 0, kRef = -1;
+    for (let vez = 0; vez < 60; vez++) {
+      let melhor = 0, mk = -1, mr = -1;
+      const k0 = kRef < 0 ? 0 : Math.max(0, kRef - 6), k1 = kRef < 0 ? NT - 1 : Math.min(NT - 1, kRef + 6);
+      for (let k = k0; k <= k1; k++) {
+        for (let r = 0, i = k * NR; r < NR; r++, i++) if (acc[i] > melhor) { melhor = acc[i]; mk = k; mr = r; }
+      }
+      if (melhor < (achadas ? .15 : .3) * A) break;
+      const t = (mk - MEIO) * DT, rho = mr * 2 + 1 - folga;
+      for (let k = Math.max(0, mk - 8); k <= Math.min(NT - 1, mk + 8); k++) {
+        const fim = rho - (k - mk) * DT * A;
+        const r0 = Math.max(0, (Math.min(rho, fim) - 5 + folga) >> 1), r1 = Math.min(NR - 1, (Math.max(rho, fim) + 5 + folga) >> 1);
+        for (let r = r0; r <= r1; r++) acc[k * NR + r] = 0;
+      }
+      // 1ª volta: em cada coluna, onde está o risco fino mais perto da reta. Com isso acerta a reta e,
+      // se o papel estiver levemente curvo, a curva (sem se deixar levar pelos riscos das letras).
+      const us = [], rs = [];
+      let nDentro = 0, d0 = -1, d1 = -1;
+      for (let a = 0; a < A; a++) {
+        const base = rho + a * t;
+        est[a] = 0;
+        if (!noPapel(a, Math.round(base))) continue;
+        est[a] = 1;
+        nDentro++;
+        if (d0 < 0) d0 = a;
+        d1 = a;
+        const r = risco(a, Math.round(base), 7);
+        if (r && r[1] - r[0] + 1 <= 10) { us.push(a / A * 2 - 1); rs.push((r[0] + r[1]) / 2 - base); }
+      }
+      if (nDentro < A * (emPe ? .5 : .3) || us.length < nDentro * .25) continue;
+      const curva = parabola(us, rs);
+      if (!curva || Math.abs(curva[2]) > desvio) continue;
+      // 2ª volta: segue a linha de ponta a ponta e mede.
+      const esp = new Uint32Array(2 * CAP + 4);
+      let nPres = 0, i0 = -1, i1 = -1;
+      for (let a = d0; a <= d1; a++) {
+        if (!est[a]) continue;
+        const u = a / A * 2 - 1;
+        const r = risco(a, Math.round(rho + a * t + curva[0] + curva[1] * u + curva[2] * u * u), 3);
+        if (!r) continue;
+        est[a] = 2;
+        lo[a] = r[0];
+        hi[a] = r[1];
+        nPres++;
+        esp[r[1] - r[0] + 1]++;
+        if (i0 < 0) i0 = a;
+        i1 = a;
+      }
+      if (!nPres) continue;
+      let tMed = 0;
+      for (let v = 1, s = 0; v < esp.length; v++) { s += esp[v]; if (s * 2 >= nPres) { tMed = v; break; } }
+      if (tMed > 8) continue;
+      const limite = tMed + Math.max(2, tMed * .3);
+      let finas = 0;
+      for (let v = 1; v <= limite && v < esp.length; v++) finas += esp[v];
+      let vao = 0, buraco = 0, maiorBuraco = 0;
+      for (let a = i0; a <= i1; a++) {
+        if (!est[a]) continue;
+        vao++;
+        if (est[a] === 1) { buraco++; if (buraco > maiorBuraco) maiorBuraco = buraco; } else buraco = 0;
+      }
+      const ponta = Math.max(4, Math.round((d1 - d0 + 1) * .04));
+      const longa = vao >= nDentro * .6;
+      // Linha deitada cheia: reta, fina, cobre a maior parte do papel sem falha. Linha em pé é mais exigente
+      // (tem que ir de uma beira à outra), porque a haste de uma letra também é um risco reto em pé.
+      const cheia = finas >= nPres * .5 && (emPe
+        ? (contorno ? nPres >= nDentro * .9 && i0 - d0 <= ponta && d1 - i1 <= ponta : vao >= A * .5 && nPres >= vao * .9)
+        : longa && nPres >= vao * .85);
+      // A cor da linha: a mediana do ponto mais escuro de cada coluna em que só a linha aparece.
+      const cores = [[], [], []];
+      for (let a = i0; a <= i1; a++) {
+        if (est[a] !== 2) continue;
+        let m = -1, mi = -1;
+        for (let b = lo[a]; b <= hi[a]; b++) { const i = pos(a, b); if (dif[i] > m) { m = dif[i]; mi = i; } }
+        escuro[a] = mi;
+        if (hi[a] - lo[a] + 1 <= limite) { cores[0].push(px[mi * 4]); cores[1].push(px[mi * 4 + 1]); cores[2].push(px[mi * 4 + 2]); }
+      }
+      if (!cores[0].length) continue;
+      const cl = cores.map(v => v.sort((x, y) => x - y)[v.length >> 1]);
+      // Linha tracejada (a do meio na pauta de caligrafia): só depois de achada uma cheia, com a mesma
+      // inclinação, a mesma espessura e a mesma cor. Sem isso, o alto de várias letras poderia passar por linha.
+      const tracejada = !cheia && !emPe && ref && longa && nPres >= vao * .3 && maiorBuraco <= vao * .1 && finas >= nPres * .8 &&
+        tMed <= ref.t + 1 && Math.hypot(cl[0] - ref.cor[0], cl[1] - ref.cor[1], cl[2] - ref.cor[2]) < 45;
+      if (!cheia && !tracejada) continue;
+      if (cheia && !emPe && !ref) ref = { t: tMed, cor: cl };
+      for (let a = i0; a <= i1; a++) {
+        if (est[a] !== 2 || hi[a] - lo[a] + 1 > limite) continue;   // coluna grossa: uma letra cruza a linha ou se apoia nela
+        const j = escuro[a] * 4;
+        const vr = cl[0] - fp[j], vg = cl[1] - fp[j + 1], vb = cl[2] - fp[j + 2], len = vr * vr + vg * vg + vb * vb;
+        if (len >= 100) {
+          const pr = px[j] - fp[j], pg = px[j + 1] - fp[j + 1], pb2 = px[j + 2] - fp[j + 2];
+          const s = Math.min(1.4, Math.max(0, (pr * vr + pg * vg + pb2 * vb) / len));
+          if (Math.hypot(pr - s * vr, pg - s * vg, pb2 - s * vb) >= 40) continue;   // outra cor: risco de letra deitado na linha
+        }
+        for (let b = Math.max(0, lo[a] - 1); b <= Math.min(B - 1, hi[a] + 1); b++) { const i = pos(a, b); marca[i] = 0; fina[i] = 0; }
+      }
+      achadas++;
+      if (kRef < 0) kRef = mk;
+    }
+    return achadas;
+  };
+  const deitadas = passada(false);
+  if (deitadas >= 2) passada(true);   // linha em pé só em folha quadriculada: sozinha, pode ser a haste de uma letra
+  return deitadas;
+}
+
+// Ajusta uma curva suave (c0 + c1·u + c2·u²) aos pontos, sem se deixar levar pelos que fogem do conjunto.
+function parabola(us, rs) {
+  const ordem = rs.slice().sort((x, y) => x - y), meio = ordem[ordem.length >> 1];
+  let c = [meio, 0, 0], folga = 4;
+  for (let volta = 0; volta < 2; volta++) {
+    let n = 0, su = 0, su2 = 0, su3 = 0, su4 = 0, sr = 0, sur = 0, su2r = 0;
+    for (let i = 0; i < us.length; i++) {
+      const u = u2(us[i]), r = rs[i];
+      if (Math.abs(r - (c[0] + c[1] * us[i] + c[2] * u)) > folga) continue;
+      n++; su += us[i]; su2 += u; su3 += u * us[i]; su4 += u * u; sr += r; sur += us[i] * r; su2r += u * r;
+    }
+    if (n < 12) return null;
+    const det = n * (su2 * su4 - su3 * su3) - su * (su * su4 - su3 * su2) + su2 * (su * su3 - su2 * su2);
+    if (Math.abs(det) < 1e-6) return null;
+    c = [
+      (sr * (su2 * su4 - su3 * su3) - su * (sur * su4 - su3 * su2r) + su2 * (sur * su3 - su2 * su2r)) / det,
+      (n * (sur * su4 - su3 * su2r) - sr * (su * su4 - su3 * su2) + su2 * (su * su2r - sur * su2)) / det,
+      (n * (su2 * su2r - sur * su3) - su * (su * su2r - sur * su2) + sr * (su * su3 - su2 * su2)) / det,
+    ];
+    folga = 2.5;
+  }
+  return c;
+  function u2(v) { return v * v; }
+}
+
+// Fica só com a escrita. Primeiro corta pelo contorno do papel: o que está fora dele é fundo, e uma
+// letra que encosta na beira do papel continua inteira. Depois, do que sobrou dentro, saem a mancha
+// grossa, o que corre encostado na borda do retângulo e os pontinhos soltos. Devolve os pontos que ficam.
+function limpar(f) {
+  const { w, h, dif, corte, alcance } = f;
+  const n = w * h, LONGE = 60000, BASE = 30000;
+  const contorno = f.peloCentro ? contornoDoPapel(f) : null;
+  let limite = corte;
+  if (contorno) {
+    // A régua do que é tinta sai só do que está no papel: o fundo escuro não entra na conta.
+    const hist = new Uint32Array(256);
+    let total = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = Math.max(0, Math.ceil(contorno.xl[y])), fim = Math.min(w - 1, Math.floor(contorno.xr[y])); x <= fim; x++) { hist[dif[y * w + x]]++; total++; }
+    }
+    limite = otsu(hist, total);
+  }
+  limite = Math.min(42, Math.max(14, limite));
+  const de = limite * .75, ate = limite * 1.25;
+  const marca = new Uint8Array(n);
+  if (contorno) {
+    for (let y = 0; y < h; y++) {
+      for (let x = Math.max(0, Math.ceil(contorno.xl[y])), fim = Math.min(w - 1, Math.floor(contorno.xr[y])); x <= fim; x++) {
+        if (dif[y * w + x] > de) marca[y * w + x] = 1;
+      }
+    }
+    tirarBeirada(f, marca, contorno, de);
+  } else {
+    for (let i = 0; i < n; i++) if (dif[i] > de) marca[i] = 1;
+  }
+  tirarLinhas(f, marca, contorno, de);
+
+  // 1. Distância de cada ponto marcado até o papel. A borda da imagem não conta como papel:
+  //    mancha encostada na borda fica grossa de verdade.
+  const d = new Uint16Array(n);
+  for (let i = 0; i < n; i++) d[i] = marca[i] ? LONGE : 0;
+  espalhar(d, w, h);
+
+  // 2. Meia espessura típica do risco: a mediana no meio de cada risco, sem contar o que já é mancha.
+  const teto = .42 * alcance;
+  const hist = new Uint32Array(Math.ceil(teto * 3) + 2);
+  let cristas = 0;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) {
+      const v = d[i];
+      if (v < 3 || v >= hist.length || v < d[i - 1] || v < d[i + 1] || v < d[i - w] || v < d[i + w]) continue;
+      hist[v] += v;      // risco grosso pesa mais que fiapo: sujeira fina não puxa a medida para baixo
+      cristas += v;
+    }
+  }
+  let meia = 3;
+  for (let v = 0, soma = 0; v < hist.length; v++) {
+    soma += hist[v];
+    if (cristas && soma * 2 >= cristas) { meia = v / 3; break; }
+  }
+
+  // 3. Mancha grossa não é escrita: sai tudo o que cabe dentro de um círculo grosso demais para ser risco.
+  const grosso = Math.min(teto, Math.max(5, 3 * meia + 2));
+  const cobre = new Uint16Array(n);
+  let temMancha = false;
+  //    O círculo entra um pouco maior (12% e dois pontos), para levar junto a beirada da mancha.
+  for (let i = 0; i < n; i++) {
+    if (d[i] > grosso * 3) { cobre[i] = BASE - Math.min(20000, Math.round(d[i] * 1.12) + 6); temMancha = true; } else cobre[i] = LONGE;
+  }
+  if (temMancha) {
+    espalhar(cobre, w, h);
+    for (let i = 0; i < n; i++) if (marca[i] && cobre[i] <= BASE) marca[i] = 0;
+  }
+
+  // 4. Por pedaço ligado: sai o pontinho solto, o fiapo bem mais fino que o risco, o que corre deitado
+  //    na borda do retângulo e o pedacinho encostado na borda (resto de alguma coisa cortada por ela).
+  //    Uma letra cortada pela borda fica: quem cortou foi o retângulo, a letra é do nome.
+  const rotulo = new Int32Array(n), pilha = new Int32Array(n);
+  const contatoMax = Math.max(12, 8 * meia), areaMin = Math.max(8, Math.round(meia * meia * 2.5));
+  const fiapo = meia * .45 * 3, faixa = Math.round(2 * meia + 3);
+  const lista = [null];
+  for (let s = 0; s < n; s++) {
+    if (!marca[s] || rotulo[s]) continue;
+    const r = lista.length;
+    const p = { area: 0, contato: 0, rente: 0, gordo: 0, bx0: w, by0: h, bx1: -1, by1: -1 };
+    let topo = 0;
+    pilha[topo++] = s;
+    rotulo[s] = r;
+    while (topo) {
+      const i = pilha[--topo], x = i % w, y = (i / w) | 0;
+      p.area++;
+      if (d[i] > p.gordo) p.gordo = d[i];
+      const beira = Math.min(x, y, w - 1 - x, h - 1 - y);
+      if (beira === 0) p.contato++;
+      if (beira <= faixa) p.rente++;
+      if (x < p.bx0) p.bx0 = x;
+      if (x > p.bx1) p.bx1 = x;
+      if (y < p.by0) p.by0 = y;
+      if (y > p.by1) p.by1 = y;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= h) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= w) continue;
+          const j = ny * w + nx;
+          if (marca[j] && !rotulo[j]) { rotulo[j] = r; pilha[topo++] = j; }
+        }
+      }
+    }
+    p.ok = p.area >= areaMin && p.gordo >= fiapo &&
+      !(p.contato > contatoMax && (!contorno || p.rente > p.area * .5));
+    lista.push(p);
+  }
+  //    A altura de uma letra: a do pedaço mais alto que não encosta na borda.
+  let letra = 0;
+  for (let r = 1; r < lista.length; r++) {
+    const p = lista[r];
+    if (p.ok && !p.contato && p.by1 - p.by0 + 1 > letra) letra = p.by1 - p.by0 + 1;
+  }
+  for (let r = 1; r < lista.length; r++) {
+    const p = lista[r];
+    if (p.ok && p.contato && Math.max(p.bx1 - p.bx0, p.by1 - p.by0) + 1 < letra * .3) p.ok = false;
+  }
+  //    Moldura: o pedaço oco que tem o resto da escrita dentro (quadro impresso, sombra da beira do papel).
+  let soma = 0;
+  for (let r = 1; r < lista.length; r++) if (lista[r].ok) soma += lista[r].area;
+  for (let r = 1; r < lista.length; r++) {
+    const p = lista[r];
+    if (!p.ok) continue;
+    let dentro = 0;
+    for (let q = 1; q < lista.length; q++) {
+      const o = lista[q];
+      if (q === r || !o.ok) continue;
+      const mx = (o.bx0 + o.bx1) / 2, my = (o.by0 + o.by1) / 2;
+      if (mx > p.bx0 && mx < p.bx1 && my > p.by0 && my < p.by1) dentro += o.area;
+    }
+    if (!dentro || dentro < (soma - p.area) * .6) continue;
+    const lx = (p.bx1 - p.bx0) * .2, ly = (p.by1 - p.by0) * .2;
+    let miolo = 0;
+    for (let y = Math.ceil(p.by0 + ly); y <= p.by1 - ly; y++) {
+      for (let x = Math.ceil(p.bx0 + lx), i = y * w + x; x <= p.bx1 - lx; x++, i++) if (rotulo[i] === r) miolo++;
+    }
+    if (miolo < p.area * .03) p.ok = false;
+  }
+  let x0 = w, y0 = h, x1 = -1, y1 = -1, cheios = 0, pedacos = 0;
+  for (let r = 1; r < lista.length; r++) {
+    const p = lista[r];
+    if (!p.ok) continue;
+    pedacos++;
+    cheios += p.area;
+    if (p.bx0 < x0) x0 = p.bx0;
+    if (p.bx1 > x1) x1 = p.bx1;
+    if (p.by0 < y0) y0 = p.by0;
+    if (p.by1 > y1) y1 = p.by1;
+  }
+  for (let i = 0; i < n; i++) if (marca[i] && !lista[rotulo[i]].ok) marca[i] = 0;
+  return { marca, de, ate, x0, y0, x1, y1, cheios, pedacos, comContorno: !!contorno };
+}
+
+// Palpite de onde está o nome: a maior linha de escrita em tinta colorida; sem cor, a maior linha de escrita.
+function palpite(im) {
+  const f = lerRecorte(im, { x: 0, y: 0, w: 1, h: 1 }, 480);
+  const { marca } = limpar(f);
+  const N = 30;
+  const comCor = new Uint16Array(N * N), todas = new Uint16Array(N * N);
+  for (let y = 0, i = 0; y < f.h; y++) {
+    const cy = Math.min(N - 1, (y * N / f.h) | 0);
+    for (let x = 0; x < f.w; x++, i++) {
+      if (!marca[i]) continue;
+      const k = cy * N + Math.min(N - 1, (x * N / f.w) | 0);
+      todas[k]++;
+      if (f.cor[i] >= COR_MIN) comCor[k]++;
+    }
+  }
+  // Junta células vizinhas, mais para os lados que para cima e para baixo: um nome é uma linha.
+  const maiorLinha = cel => {
+    const visto = new Uint8Array(N * N);
+    let dentro = null, naBorda = null;
+    for (let k0 = 0; k0 < N * N; k0++) {
+      if (visto[k0] || cel[k0] < 3) continue;
+      const pilha = [k0], g = { soma: 0, x0: N, y0: N, x1: -1, y1: -1 };
+      visto[k0] = 1;
+      while (pilha.length) {
+        const k = pilha.pop(), cx = k % N, cy = (k / N) | 0;
+        g.soma += cel[k];
+        if (cx < g.x0) g.x0 = cx;
+        if (cx > g.x1) g.x1 = cx;
+        if (cy < g.y0) g.y0 = cy;
+        if (cy > g.y1) g.y1 = cy;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            const nx = cx + dx, ny = cy + dy;
+            if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+            const nk = ny * N + nx;
+            if (!visto[nk] && cel[nk] >= 3) { visto[nk] = 1; pilha.push(nk); }
+          }
+        }
+      }
+      if (g.soma < 40) continue;
+      if (g.x0 === 0 || g.y0 === 0 || g.x1 === N - 1 || g.y1 === N - 1) {
+        if (!naBorda || g.soma > naBorda.soma) naBorda = g;
+      } else if (!dentro || g.soma > dentro.soma) dentro = g;
+    }
+    return dentro || naBorda;
+  };
+  const g = maiorLinha(comCor) || maiorLinha(todas);
+  if (!g) return { x: .07, y: .07, w: .86, h: .86 };
+  const m = .7;
+  const ax = Math.max(0, (g.x0 - m) / N), ay = Math.max(0, (g.y0 - m) / N);
+  const bx = Math.min(1, (g.x1 + 1 + m) / N), by = Math.min(1, (g.y1 + 1 + m) / N);
+  return { x: ax, y: ay, w: bx - ax, h: by - ay };
+}
+
+// Lê o retângulo e limpa. Primeiro supondo que o papel está no meio do retângulo; se assim não
+// aparecer escrita nenhuma, lê de novo do jeito geral (papel = o tom mais claro de cada região).
+function lerNome(im, r) {
+  let f = lerRecorte(im, r, 1000, true), limpo = limpar(f);
+  const serve = () => limpo.cheios >= f.w * f.h * .0006 && limpo.cheios <= f.w * f.h * .6;
+  if (!serve() && f.peloCentro) { f = lerRecorte(im, r, 1000, false); limpo = limpar(f); }
+  return { f, limpo, serve: serve() };
+}
+
+function refazerMascara() {
+  const lido = lerNome(imagem.im, ret);
+  foto = lido.f;
+  const { w, h, dif } = foto;
+  const n = w * h;
+  const limpo = lido.limpo;
+  if (!lido.serve) return false;
+  const { marca, de, ate } = limpo;
+  const c = tela(w, h), x = c.getContext('2d');
+  const im = x.createImageData(w, h), p = im.data;
+  for (let i = 0; i < n; i++) {
+    if (!marca[i]) continue;
+    const v = dif[i], j = i * 4;
+    p[j] = p[j + 1] = p[j + 2] = 255;
+    p[j + 3] = v >= ate ? 255 : Math.round(255 * (v - de) / (ate - de));
+  }
+  x.putImageData(im, 0, 0);
+  const folga = 8;
+  const x0 = Math.max(0, limpo.x0 - folga), y0 = Math.max(0, limpo.y0 - folga);
+  const x1 = Math.min(w - 1, limpo.x1 + folga), y1 = Math.min(h - 1, limpo.y1 + folga);
+  const rw = x1 - x0 + 1, rh = y1 - y0 + 1;
+  const recorte = tela(rw, rh);
+  recorte.getContext('2d').drawImage(c, x0, y0, rw, rh, 0, 0, rw, rh);
+  mascara = recorte;
+  return true;
+}
+
+// Relê o que está dentro do retângulo e refaz o quadro.
+function aplicarRecorte() {
+  if (!imagem) return;
+  exemplo = false;
+  if (refazerMascara()) {
+    $('erroFoto').textContent = '';
+  } else {
+    mascara = null;
+    $('erroFoto').textContent = 'Não achei o nome dentro do retângulo. Ajuste o retângulo sobre o nome ou tente uma foto com mais luz.';
+  }
+  atualizar();
+}
+
+function posicionarCaixa() {
+  const s = $('caixa').style;
+  s.left = ret.x * 100 + '%';
+  s.top = ret.y * 100 + '%';
+  s.width = ret.w * 100 + '%';
+  s.height = ret.h * 100 + '%';
+}
+
+async function receberFoto(arquivo) {
+  $('erroFoto').textContent = '';
+  let aberta;
+  try {
+    aberta = await abrirImagem(arquivo);
+  } catch {
+    $('erroFoto').textContent = 'Não consegui abrir esse arquivo. Envie uma foto em JPG ou PNG.';
+    return;
+  }
+  const antiga = imagem;
+  imagem = aberta;
+  $('fotoGrande').src = aberta.url;
+  if (antiga) URL.revokeObjectURL(antiga.url);
+  ret = palpite(aberta.im);
+  ret.w = Math.max(.06, ret.w);
+  ret.h = Math.max(.06, ret.h);
+  posicionarCaixa();
+  $('editor').hidden = false;
+  $('rotuloFoto').textContent = 'Trocar foto';
+  $('rotuloFoto').classList.add('claro');
+  $('erroPedido').textContent = '';
+  aplicarRecorte();
+}
+
+/* ---------- Tecidos e madeira ---------- */
+function sorteio(semente) {
+  let s = semente >>> 0;
+  return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+}
+
+function trama(cor) {
+  const c = tela(8, 8), x = c.getContext('2d');
+  x.fillStyle = cor; x.fillRect(0, 0, 8, 8);
+  x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(0, 3, 8, 1); x.fillRect(0, 7, 8, 1);
+  x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(3, 0, 1, 8); x.fillRect(7, 0, 1, 8);
+  x.fillStyle = 'rgba(0,0,0,.04)'; x.fillRect(0, 0, 3, 3); x.fillRect(4, 4, 3, 3);
+  return c;
+}
+
+function xadrez(cor, p) {
+  const c = tela(p, p), x = c.getContext('2d'), m = p / 2;
+  x.fillStyle = '#F1ECDF'; x.fillRect(0, 0, p, p);
+  x.fillStyle = hexParaRgba(cor, .52);
+  x.fillRect(0, 0, m, p);
+  x.fillRect(0, 0, p, m);
+  x.fillStyle = 'rgba(0,0,0,.05)';
+  for (let y = 3; y < p; y += 4) x.fillRect(0, y, p, 1);
+  x.fillStyle = 'rgba(255,255,255,.10)';
+  for (let k = 3; k < p; k += 4) x.fillRect(k, 0, 1, p);
+  return c;
+}
+
+function fiosSoltos(ctx, rnd, x, y, w, h, quantos) {
+  for (let k = 0; k < quantos; k++) {
+    const py = y + rnd() * h, px = x + rnd() * w, comp = 30 + rnd() * 180;
+    ctx.strokeStyle = (rnd() < .5 ? 'rgba(0,0,0,' : 'rgba(255,255,255,') + (.03 + rnd() * .05).toFixed(3) + ')';
+    ctx.lineWidth = 1 + rnd();
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(Math.min(px + comp, x + w), py); ctx.stroke();
+  }
+}
+
+function veios(cor) {
+  const c = tela(256, 64), x = c.getContext('2d'), rnd = sorteio(5);
+  x.fillStyle = cor; x.fillRect(0, 0, 256, 64);
+  for (let k = 0; k < 40; k++) {
+    const y = rnd() * 64;
+    x.strokeStyle = (rnd() < .5 ? 'rgba(50,25,8,' : 'rgba(255,236,205,') + (.05 + rnd() * .10).toFixed(3) + ')';
+    x.lineWidth = .6 + rnd() * 1.6;
+    x.beginPath(); x.moveTo(0, y); x.lineTo(256, y + rnd() * 4 - 2); x.stroke();
+  }
+  return c;
+}
+
+function brilho() {
+  const c = tela(256, 256), x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 256, 256);
+  g.addColorStop(0, 'rgba(255,255,255,.30)');
+  g.addColorStop(.26, 'rgba(255,255,255,.05)');
+  g.addColorStop(.5, 'rgba(255,255,255,0)');
+  g.addColorStop(.7, 'rgba(255,255,255,.15)');
+  g.addColorStop(.78, 'rgba(255,255,255,.02)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  return c;
+}
+
+// O fundo do quadro visto de frente: tecido, retalho cru e o nome bordado.
+function pintarInterior(tw, th) {
+  const c = tela(tw, th), ctx = c.getContext('2d');
+  const tec = escolhido('tecido'), lin = escolhido('linha'), rel = escolhido('relevo');
+  const rnd = sorteio(11);
+  ctx.fillStyle = ctx.createPattern(
+    tec.xadrez ? xadrez(tec.cor, Math.max(16, Math.round(tw / 18 / 8) * 8)) : trama(tec.cor), 'repeat');
+  ctx.fillRect(0, 0, tw, th);
+  if (!tec.xadrez) fiosSoltos(ctx, rnd, 0, 0, tw, th, 60);
+
+  let dw = tw * .56, dh = th * .2;
+  if (mascara) {
+    const s = Math.min(tw * .66 / mascara.width, th * .42 / mascara.height);
+    dw = mascara.width * s; dh = mascara.height * s;
+  }
+  const sobra = Math.max(tw * .04, dh * .2);
+  const pw = dw + 2 * sobra, ph = dh + 2 * sobra;
+  const px0 = Math.round((tw - pw) / 2), py0 = Math.round((th - ph) / 2);
+  ctx.save();
+  ctx.shadowColor = 'rgba(30,24,18,.38)';
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetX = 2;
+  ctx.shadowOffsetY = 5;
+  ctx.fillStyle = RETALHO;
+  ctx.fillRect(px0, py0, pw, ph);
+  ctx.restore();
+  ctx.save();
+  ctx.translate(px0, py0);
+  ctx.fillStyle = ctx.createPattern(trama(RETALHO), 'repeat');
+  ctx.fillRect(0, 0, pw, ph);
+  ctx.restore();
+  fiosSoltos(ctx, rnd, px0, py0, pw, ph, 26);
+  ctx.strokeStyle = 'rgba(95,75,45,.22)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(px0 + .75, py0 + .75, pw - 1.5, ph - 1.5);
+
+  if (mascara) {
+    const dx = px0 + sobra, dy = py0 + sobra;
+    const camada = tela(tw, th), l = camada.getContext('2d');
+    l.imageSmoothingQuality = 'high';
+    l.drawImage(mascara, dx, dy, dw, dh);
+    if (rel.esp > 0) {
+      for (let k = 0; k < 12; k++) {
+        const ang = k * Math.PI / 6;
+        l.drawImage(mascara, dx + Math.cos(ang) * rel.esp, dy + Math.sin(ang) * rel.esp, dw, dh);
+      }
+    }
+    l.globalCompositeOperation = 'source-in';
+    l.fillStyle = lin.cor;
+    l.fillRect(0, 0, tw, th);
+    l.globalCompositeOperation = 'source-atop';       // pontos: listras finas na diagonal
+    l.lineWidth = 1.7;
+    for (let k = -th, n = 0; k < tw + th; k += 5, n++) {
+      l.strokeStyle = n % 2 ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.17)';
+      l.beginPath(); l.moveTo(k, 0); l.lineTo(k + th * .55, th); l.stroke();
+    }
+    ctx.save();
+    ctx.shadowColor = 'rgba(45,32,20,.48)';
+    ctx.shadowBlur = rel.borrao;
+    ctx.shadowOffsetX = rel.desce * .5;
+    ctx.shadowOffsetY = rel.desce;
+    ctx.drawImage(camada, 0, 0);
+    ctx.restore();
+  }
+
+  // Sombra das paredes da caixa sobre o tecido
+  const sombra = Math.max(18, tw * .035);
+  let g = ctx.createLinearGradient(0, 0, 0, sombra);
+  g.addColorStop(0, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, tw, sombra);
+  g = ctx.createLinearGradient(0, 0, sombra, 0);
+  g.addColorStop(0, 'rgba(0,0,0,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, sombra, th);
+  return c;
+}
+
+/* ---------- O quadro de frente (quando o aparelho não faz 3D) ---------- */
+function desenharPlano() {
+  const cv = $('quadro');
+  const tam = escolhido('tamanho'), mol = escolhido('moldura');
+  const W = 1200, H = Math.round(W * tam.h / tam.w);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  const face = Math.round(W * FACE / tam.w), parede = Math.round(W * 1.0 / tam.w);
+  const rnd = sorteio(7);
+  const anel = (fora, dentro, luzes) => {
+    const lados = [
+      { pts: [[fora, fora], [W - fora, fora], [W - dentro, dentro], [dentro, dentro]], vertical: false },
+      { pts: [[fora, fora], [dentro, dentro], [dentro, H - dentro], [fora, H - fora]], vertical: true },
+      { pts: [[fora, H - fora], [dentro, H - dentro], [W - dentro, H - dentro], [W - fora, H - fora]], vertical: false },
+      { pts: [[W - fora, fora], [W - fora, H - fora], [W - dentro, H - dentro], [W - dentro, dentro]], vertical: true }
+    ];
+    lados.forEach((lado, n) => {
+      ctx.save();
+      ctx.beginPath();
+      lado.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+      ctx.closePath();
+      ctx.clip();
+      ctx.fillStyle = mol.cor;
+      ctx.fillRect(0, 0, W, H);
+      if (mol.madeira) {
+        const xs = lado.pts.map(p => p[0]), ys = lado.pts.map(p => p[1]);
+        const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+        for (let k = 0; k < 34; k++) {
+          ctx.strokeStyle = (rnd() < .5 ? 'rgba(50,25,8,' : 'rgba(255,236,205,') + (.05 + rnd() * .10).toFixed(3) + ')';
+          ctx.lineWidth = 1 + rnd() * 2.2;
+          ctx.beginPath();
+          if (lado.vertical) {
+            const px = minX + rnd() * (maxX - minX);
+            ctx.moveTo(px, minY); ctx.lineTo(px + rnd() * 6 - 3, maxY);
+          } else {
+            const py = minY + rnd() * (maxY - minY);
+            ctx.moveTo(minX, py); ctx.lineTo(maxX, py + rnd() * 6 - 3);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.fillStyle = luzes[n];
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    });
+  };
+  anel(0, face, ['rgba(255,255,255,.14)', 'rgba(255,255,255,.06)', 'rgba(0,0,0,.07)', 'rgba(0,0,0,.035)']);
+  anel(face, face + parede, ['rgba(0,0,0,.22)', 'rgba(0,0,0,.14)', 'rgba(0,0,0,.05)', 'rgba(0,0,0,.10)']);
+  ctx.strokeStyle = 'rgba(0,0,0,.12)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, W - 2, H - 2);
+  ctx.strokeStyle = 'rgba(0,0,0,.16)';
+  ctx.strokeRect(face, face, W - 2 * face, H - 2 * face);
+  const borda = face + parede;
+  ctx.drawImage(pintarInterior(W - 2 * borda, H - 2 * borda), borda, borda);
+  if (estado.vidro === 'com') ctx.drawImage(brilho(), face, face, W - 2 * face, H - 2 * face);
+}
+
+/* ---------- O quadro em 3D ---------- */
+function iniciar3d() {
+  if (!window.THREE) return;
+  const T = THREE, caixa = $('palco3d');
+  let renderer;
+  try {
+    renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  } catch {
+    return;
+  }
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const el = renderer.domElement;
+  el.id = 'quadro3d';
+  el.tabIndex = 0;
+  el.setAttribute('role', 'img');
+  caixa.append(el);
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(28, 4 / 3, 1, 600);
+  scene.add(new T.AmbientLight(0xffffff, .68));
+  const sol = new T.DirectionalLight(0xffffff, .4);
+  sol.position.set(-30, 50, 80);
+  scene.add(sol);
+  const giro = new T.Group();
+  scene.add(giro);
+  cena = { renderer, scene, camera, giro, el, gira: -.34, inclina: .12, largo: 20, alto: 15, lixo: [] };
+
+  let dedo = null;
+  el.addEventListener('pointerdown', ev => {
+    dedo = { x: ev.clientX, y: ev.clientY };
+    el.setPointerCapture(ev.pointerId);
+  });
+  el.addEventListener('pointermove', ev => {
+    if (!dedo) return;
+    cena.gira += (ev.clientX - dedo.x) * .01;
+    cena.inclina = entre(cena.inclina + (ev.clientY - dedo.y) * .01, -1.45, 1.45);
+    dedo = { x: ev.clientX, y: ev.clientY };
+    mostrar3d();
+  });
+  const soltar = () => { dedo = null; };
+  el.addEventListener('pointerup', soltar);
+  el.addEventListener('pointercancel', soltar);
+  el.addEventListener('keydown', ev => {
+    const passo = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15] }[ev.key];
+    if (!passo) return;
+    ev.preventDefault();
+    cena.gira += passo[0];
+    cena.inclina = entre(cena.inclina + passo[1], -1.45, 1.45);
+    mostrar3d();
+  });
+  $('frente').addEventListener('click', () => { cena.gira = 0; cena.inclina = 0; mostrar3d(); });
+  $('tras').addEventListener('click', () => { cena.gira = Math.PI; cena.inclina = 0; mostrar3d(); });
+  if (window.ResizeObserver) new ResizeObserver(ajustar3d).observe(caixa);
+  caixa.hidden = false;
+  $('quadro').hidden = true;
+  $('dica3d').hidden = false;
+}
+
+function montar3d() {
+  const T = THREE, c = cena;
+  for (const o of c.lixo) o.dispose();
+  c.lixo = [];
+  while (c.giro.children.length) c.giro.remove(c.giro.children[0]);
+
+  const tam = escolhido('tamanho'), mol = escolhido('moldura');
+  const W = tam.w, H = tam.h, f = FACE, D = FUNDURA;
+  const guarda = o => (c.lixo.push(o), o);
+  const liso = cor => guarda(new T.MeshLambertMaterial({ color: cor }));
+  const bloco = (w, h, d, material, x, y, z) => {
+    const m = new T.Mesh(guarda(new T.BoxGeometry(w, h, d)), material);
+    m.position.set(x, y, z);
+    return m;
+  };
+
+  // Moldura caixa: quatro ripas
+  const quadro = new T.Group();
+  const madeira = mol.madeira
+    ? guarda(new T.MeshLambertMaterial({ map: guarda(new T.CanvasTexture(veios(mol.cor))) }))
+    : liso(mol.cor);
+  quadro.add(bloco(W, f, D, madeira, 0, H / 2 - f / 2, -D / 2));
+  quadro.add(bloco(W, f, D, madeira, 0, -H / 2 + f / 2, -D / 2));
+  for (const lado of [-1, 1]) {
+    const ripa = bloco(H - 2 * f, f, D, madeira, lado * (W / 2 - f / 2), 0, -D / 2);
+    ripa.rotation.z = Math.PI / 2;
+    quadro.add(ripa);
+  }
+
+  // Fundo com o tecido e o nome, e a tampa de trás
+  const lw = W - 2 * f, lh = H - 2 * f, ppc = 1100 / lw;
+  const tecido = guarda(new T.CanvasTexture(pintarInterior(Math.round(lw * ppc), Math.round(lh * ppc))));
+  tecido.anisotropy = c.renderer.capabilities.getMaxAnisotropy();
+  const fundo = new T.Mesh(guarda(new T.PlaneGeometry(lw, lh)), guarda(new T.MeshLambertMaterial({ map: tecido })));
+  fundo.position.z = -D + .6;
+  quadro.add(fundo);
+  quadro.add(bloco(lw, lh, .3, liso('#B59468'), 0, 0, -D + .2));
+
+  if (estado.vidro === 'com') {
+    const vidro = new T.Mesh(guarda(new T.PlaneGeometry(lw, lh)),
+      guarda(new T.MeshBasicMaterial({ map: guarda(new T.CanvasTexture(brilho())), transparent: true, depthWrite: false })));
+    vidro.position.z = -.25;
+    quadro.add(vidro);
+  }
+
+  if (estado.apoio === 'estante') {
+    // Apoiado: o quadro deita um pouco para trás, sobre um pé, em cima de uma prateleira.
+    const ang = -.15;
+    const pivo = new T.Group();
+    pivo.position.set(0, -H / 2, -D);
+    pivo.rotation.x = ang;
+    quadro.position.set(0, H / 2, D);
+    pivo.add(quadro);
+    c.giro.add(pivo);
+    const alto = H * .62;
+    const ay = -H / 2 + alto * Math.cos(ang), az = -D + alto * Math.sin(ang);
+    const fy = -H / 2, fz = az - alto * .34;
+    const pe = bloco(Math.min(6, W * .3), Math.hypot(ay - fy, az - fz), .35, liso('#B59468'), 0, (ay + fy) / 2, (az + fz) / 2);
+    pe.rotation.x = Math.atan2(az - fz, ay - fy);
+    c.giro.add(pe);
+    const fundura = D + alto * .34 + 10;
+    c.giro.add(bloco(W + 16, 1.4, fundura, liso('#C9A77C'), 0, -H / 2 - .7, 5 - fundura / 2));
+  } else {
+    // Pendurado: gancho atrás e um pedaço de parede, que só se vê pela frente.
+    c.giro.add(quadro);
+    quadro.add(bloco(4.2, .7, .14, liso('#9AA0A8'), 0, H / 2 - f - 1.6, -D));
+    const parede = new T.Mesh(guarda(new T.PlaneGeometry(W * 3.4, H * 3.4)), liso('#ECE7DF'));
+    parede.position.z = -D - .12;
+    c.giro.add(parede);
+  }
+
+  c.largo = estado.apoio === 'estante' ? W + 10 : W;
+  c.alto = H;
+  ajustar3d();
+}
+
+function enquadrar(w, h, largo = cena.largo) {
+  const c = cena;
+  c.renderer.setSize(w, h, false);
+  c.camera.aspect = w / h;
+  const tg = Math.tan(c.camera.fov * Math.PI / 360);
+  // Longe o bastante para o quadro caber com folga, na altura e na largura.
+  c.camera.position.set(0, 0, Math.max(c.alto * .66 / tg, largo * .62 / (tg * c.camera.aspect)) + FUNDURA);
+  c.camera.lookAt(0, 0, -FUNDURA / 2);
+  c.camera.updateProjectionMatrix();
+}
+
+function ajustar3d() {
+  if (!cena) return;
+  const caixa = $('palco3d'), w = caixa.clientWidth, h = caixa.clientHeight;
+  if (!w || !h) return;
+  enquadrar(w, h);
+  mostrar3d();
+}
+
+function mostrar3d() {
+  cena.giro.rotation.set(cena.inclina, cena.gira, 0);
+  cena.renderer.render(cena.scene, cena.camera);
+}
+
+/* ---------- O cartão do pedido: uma imagem com o quadro, de frente e por trás, e as escolhas ---------- */
+const FOTO_W = 1200, FOTO_H = 900;
+
+// As costas do quadro, para o aparelho que não faz 3D: tampa, e gancho ou pé.
+function desenharVerso(ctx, x, y, w, h) {
+  const tam = escolhido('tamanho'), mol = escolhido('moldura'), cm = w / tam.w, f = FACE * cm;
+  ctx.fillStyle = mol.cor; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = '#9C7F59'; ctx.fillRect(x + f, y + f, w - 2 * f, h - 2 * f);
+  if (estado.apoio === 'estante') {
+    const pw = Math.min(6, tam.w * .3) * cm;
+    ctx.fillStyle = '#B59468';
+    ctx.fillRect(x + (w - pw) / 2, y + h * .38, pw, h * .62);
+    ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 2;
+    ctx.strokeRect(x + (w - pw) / 2, y + h * .38, pw, h * .62);
+  } else {
+    ctx.fillStyle = '#9AA0A8';
+    ctx.fillRect(x + w / 2 - 2.1 * cm, y + f + 1.25 * cm, 4.2 * cm, .7 * cm);
+  }
+}
+
+function fotosDoQuadro() {
+  const lados = [tela(FOTO_W, FOTO_H), tela(FOTO_W, FOTO_H)];
+  const ctxs = lados.map(c => {
+    const x = c.getContext('2d');
+    x.fillStyle = '#ECE7DF'; x.fillRect(0, 0, FOTO_W, FOTO_H);
+    x.imageSmoothingQuality = 'high';
+    return x;
+  });
+  if (cena) {
+    const c = cena, gira = c.gira, inclina = c.inclina, razao = c.renderer.getPixelRatio();
+    c.renderer.setPixelRatio(1);
+    enquadrar(FOTO_W, FOTO_H, escolhido('tamanho').w + 2);   // mais perto: na estante, a prateleira sai cortada nos lados
+    [0, Math.PI].forEach((g, i) => {
+      c.gira = g; c.inclina = 0;
+      mostrar3d();
+      ctxs[i].drawImage(c.el, 0, 0, FOTO_W, FOTO_H);
+    });
+    c.gira = gira; c.inclina = inclina;
+    c.renderer.setPixelRatio(razao);
+    ajustar3d();
+  } else {
+    const q = $('quadro'), s = Math.min(FOTO_W * .86 / q.width, FOTO_H * .86 / q.height);
+    const w = q.width * s, h = q.height * s, x = (FOTO_W - w) / 2, y = (FOTO_H - h) / 2;
+    ctxs[0].drawImage(q, x, y, w, h);
+    desenharVerso(ctxs[1], x, y, w, h);
+  }
+  return lados;
+}
+
+function cantos(x, px, py, w, h, r) {
+  x.moveTo(px + r, py);
+  x.arcTo(px + w, py, px + w, py + h, r);
+  x.arcTo(px + w, py + h, px, py + h, r);
+  x.arcTo(px, py + h, px, py, r);
+  x.arcTo(px, py, px + w, py, r);
+  x.closePath();
+}
+
+function quebrar(x, texto, largura) {
+  const linhas = [];
+  for (const paragrafo of texto.split('\n')) {
+    let atual = '';
+    for (const palavra of paragrafo.split(/\s+/).filter(Boolean)) {
+      const tenta = atual ? atual + ' ' + palavra : palavra;
+      if (atual && x.measureText(tenta).width > largura) { linhas.push(atual); atual = palavra; }
+      else atual = tenta;
+    }
+    if (atual) linhas.push(atual);
+  }
+  return linhas;
+}
+
+// O cartão é desenhado numa tela alta e cortado na altura que o conteúdo pediu.
+function desenharCartao(frente, tras) {
+  const W = 1080, M = 56, L = W - 2 * M;
+  const c = tela(W, 3200), x = c.getContext('2d');
+  const TINTA = '#1C2A4E', GRAFITE = '#566072', BORDA = '#C3CEDF';
+  const DISPLAY = '"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif';
+  const CORPO = '"Instrument Sans","Segoe UI",system-ui,sans-serif';
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, c.height);
+  const escreve = (texto, px, py, fonte, cor, alinha) => {
+    x.font = fonte; x.fillStyle = cor; x.textAlign = alinha || 'left';
+    x.fillText(texto, px, py);
+  };
+  const foto = (img, px, py, w, h) => {
+    x.save();
+    x.beginPath(); cantos(x, px, py, w, h, 14); x.clip();
+    x.drawImage(img, px, py, w, h);
+    x.restore();
+    x.strokeStyle = BORDA; x.lineWidth = 2;
+    x.beginPath(); cantos(x, px, py, w, h, 14); x.stroke();
+  };
+  const item = (rotulo, valor, px, largura, py, maximo) => {
+    escreve(rotulo, px, py, '600 20px ' + CORPO, GRAFITE);
+    x.font = '700 28px ' + CORPO;
+    let linhas = quebrar(x, valor, largura);
+    if (maximo && linhas.length > maximo) { linhas = linhas.slice(0, maximo); linhas[maximo - 1] += ' …'; }
+    for (const linha of linhas) { py += 36; escreve(linha, px, py, '700 28px ' + CORPO, TINTA); }
+    return py + 44;
+  };
+  const risca = py => { x.fillStyle = BORDA; x.fillRect(M, py, L, 2); };
+
+  escreve('Expressão Manual', M, 98, '800 46px ' + DISPLAY, TINTA);
+  escreve('@expressaomanual.arte', W - M, 98, '600 24px ' + CORPO, GRAFITE, 'right');
+  escreve('Pedido de quadro bordado · ' + new Date().toLocaleDateString('pt-BR'), M, 142, '400 26px ' + CORPO, GRAFITE);
+  let y = 172;
+  risca(y);
+
+  y += 52;
+  escreve('Frente', M, y, '700 26px ' + CORPO, TINTA);
+  y += 18;
+  const hf = Math.round(L * FOTO_H / FOTO_W);
+  foto(frente, M, y, L, hf);
+
+  y += hf + 56;
+  escreve('Por trás', M, y, '700 26px ' + CORPO, TINTA);
+  y += 18;
+  const wt = 452, ht = Math.round(wt * FOTO_H / FOTO_W);
+  foto(tras, M, y, wt, ht);
+  // As escolhas, ao lado da imagem de trás
+  const cx = M + wt + 40, cl = W - M - cx;
+  let cy = y + 22;
+  cy = item('Linha do bordado', escolhido('linha').nome + ', em relevo', cx, cl, cy);
+  cy = item('Tecido do fundo', escolhido('tecido').nome, cx, cl, cy);
+  cy = item('Moldura', escolhido('moldura').nome + ', ' + escolhido('tamanho').nome + ', com vidro', cx, cl, cy);
+  cy = item('Onde vai ficar', escolhido('apoio').nome, cx, cl, cy);
+
+  y = Math.max(y + ht, cy - 44) + 44;
+  risca(y);
+  y += 48;
+  y = item('Pedido de', estado.cliente.trim(), M, L, y, 2);
+  const meia = (L - 40) / 2;
+  const dupla = (a, b) => Math.max(item(a[0], a[1], M, meia, y, 2), b ? item(b[0], b[1], M + meia + 40, meia, y, 2) : 0);
+  y = dupla(['CPF', estado.cpf], ['Celular', estado.celular]);
+  y = dupla(['Instagram', '@' + arrobaLimpa(estado.arroba)], estado.crianca.trim() ? ['Criança', estado.crianca.trim()] : null);
+  y = item('Entrega', endereco().join('\n'), M, L, y, 5);
+  if (estado.obs.trim()) y = item('Observações', estado.obs.trim(), M, L, y, 10);
+  y -= 8;
+  risca(y);
+  y += 44;
+  escreve('Prévia simulada: os tons são aproximados. A foto da escrita segue na conversa.', M, y, '400 20px ' + CORPO, GRAFITE);
+  y += 48;
+
+  x.fillStyle = '#C93A2E'; x.fillRect(26, 0, 3, y);   // a margem vermelha do caderno
+  const pronto = tela(W, y);
+  pronto.getContext('2d').drawImage(c, 0, 0);
+  return pronto;
+}
+
+let fotosDoCartao = null;   // as duas imagens do quadro, guardadas para redesenhar o cartão ao digitar
+let cartaoBlob = null, cartaoUrl = '', cartaoPronto = null, cartaoVez = 0;
+
+function desenharCartaoDeNovo() {
+  if (!fotosDoCartao) return;
+  const c = desenharCartao(fotosDoCartao[0], fotosDoCartao[1]);
+  const vez = ++cartaoVez, img = $('cartao');
+  img.style.aspectRatio = c.width + ' / ' + c.height;
+  img.alt = 'Cartão do pedido, com o quadro de frente e por trás. ' + textoDoPedido().split('\n').join('. ') + '.';
+  cartaoBlob = null;
+  cartaoPronto = new Promise(feito => c.toBlob(feito, 'image/png'));
+  cartaoPronto.then(blob => {
+    if (vez !== cartaoVez || !blob) return;
+    if (cartaoUrl) URL.revokeObjectURL(cartaoUrl);
+    cartaoBlob = blob;
+    cartaoUrl = URL.createObjectURL(blob);
+    img.src = cartaoUrl;
+  });
+}
+
+function montarCartao() {
+  fotosDoCartao = fotosDoQuadro();
+  desenharCartaoDeNovo();
+}
+
+/* ---------- Textos ---------- */
+function resumoCurto() {
+  return [
+    'Bordado em relevo',
+    'linha ' + escolhido('linha').nome.toLowerCase(),
+    'fundo ' + escolhido('tecido').nome.toLowerCase(),
+    'moldura ' + escolhido('moldura').nome.toLowerCase() + ' de ' + escolhido('tamanho').nome + ' com vidro',
+    escolhido('apoio').curto
+  ].join(' · ');
+}
+
+function textoDoPedido() {
+  return [
+    'Pedido para a Expressão Manual',
+    'Nome completo: ' + estado.cliente.trim(),
+    'CPF: ' + estado.cpf,
+    'Celular: ' + estado.celular,
+    'Instagram: @' + arrobaLimpa(estado.arroba),
+    'Entrega: ' + endereco().join(' · '),
+    estado.crianca.trim() && 'Criança: ' + estado.crianca.trim(),
+    'Bordado em relevo',
+    'Cor da linha: ' + escolhido('linha').nome,
+    'Tecido do fundo: ' + escolhido('tecido').nome,
+    'Moldura: ' + escolhido('moldura').nome + ', ' + escolhido('tamanho').nome + ', com vidro',
+    'Onde vai ficar: ' + escolhido('apoio').nome,
+    estado.obs.trim() && 'Observações: ' + estado.obs.trim(),
+    'Foto da escrita: segue nesta conversa'
+  ].filter(Boolean).join('\n');
+}
+
+function atualizar() {
+  if (cena) montar3d(); else desenharPlano();
+  const r = resumoCurto();
+  $('legenda').textContent = r;
+  const descricao = 'Prévia do quadro. ' + r + (exemplo ? '. Escrita de exemplo.' : '.');
+  (cena ? cena.el : $('quadro')).setAttribute('aria-label', cena ? descricao + ' Arraste ou use as setas para girar.' : descricao);
+  $('etiqueta').hidden = !exemplo;
+  if (pedidoAberto) { $('texto').value = textoDoPedido(); limparSituacao(); montarCartao(); }
+}
+
+/* ---------- A tela de revisão ---------- */
+// Primeiro a pessoa confere o cartão. Só depois de confirmar aparecem os botões de enviar.
+function etapaDaRevisao(confirmado) {
+  $('tRevisao').textContent = confirmado ? 'Pedido pronto para enviar' : 'Revise o seu pedido';
+  const compartilha = confirmado && podeCompartilhar();
+  $('textoRevisao').textContent = !confirmado
+    ? 'Confira o quadro, de frente e por trás, os seus dados e o endereço. Se algo estiver diferente, volte e corrija.'
+    : compartilha
+      ? 'Toque em "Enviar o pedido", escolha o Instagram e mande para @expressaomanual.arte. Mande também a foto da escrita.'
+      : 'Copie o cartão do pedido e cole na conversa do Instagram. Mande também a foto da escrita.';
+  $('passoRevisar').hidden = confirmado;
+  $('passoEnviar').hidden = !confirmado;
+  $('compartilhar').hidden = !compartilha;
+  $('copiar').classList.toggle('claro', compartilha);
+}
+
+// O "compartilhar" do celular manda o cartão direto para o Instagram. Só existe com a página em endereço
+// próprio: dentro do link de protótipo do Claude ele é recusado, então o botão nem aparece ali.
+function podeCompartilhar() {
+  if (window.claude || !navigator.share || !navigator.canShare) return false;
+  if (!window.matchMedia || !matchMedia('(pointer:coarse)').matches) return false;
+  try {
+    return navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'pedido.png', { type: 'image/png' })] });
+  } catch {
+    return false;
+  }
+}
+
+function abrirRevisao() {
+  const d = $('revisao');
+  pedidoAberto = true;
+  $('texto').value = textoDoPedido();
+  $('emTexto').open = false;
+  limparSituacao();
+  montarCartao();
+  etapaDaRevisao(false);
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  $('miolo').scrollTop = 0;
+}
+
+function fecharRevisao() {
+  const d = $('revisao');
+  if (d.close) d.close(); else { d.removeAttribute('open'); pedidoAberto = false; }
+}
+
+/* ---------- Eventos ---------- */
+function ligarRecorte() {
+  const caixa = $('caixa'), area = $('recorte'), MIN = .06;
+  let arrasto = null, espera = 0;
+
+  caixa.addEventListener('pointerdown', ev => {
+    ev.preventDefault();
+    const r = area.getBoundingClientRect();
+    arrasto = { canto: ev.target.dataset.c || 'mover', x: ev.clientX, y: ev.clientY, ini: { ...ret }, lw: r.width, lh: r.height };
+    caixa.setPointerCapture(ev.pointerId);
+  });
+  caixa.addEventListener('pointermove', ev => {
+    if (!arrasto) return;
+    const dx = (ev.clientX - arrasto.x) / arrasto.lw, dy = (ev.clientY - arrasto.y) / arrasto.lh;
+    const i = arrasto.ini, c = arrasto.canto;
+    if (c === 'mover') {
+      ret = { x: entre(i.x + dx, 0, 1 - i.w), y: entre(i.y + dy, 0, 1 - i.h), w: i.w, h: i.h };
+    } else {
+      let x0 = i.x, y0 = i.y, x1 = i.x + i.w, y1 = i.y + i.h;
+      if (c.includes('w')) x0 = entre(i.x + dx, 0, x1 - MIN);
+      if (c.includes('e')) x1 = entre(x1 + dx, x0 + MIN, 1);
+      if (c.includes('n')) y0 = entre(i.y + dy, 0, y1 - MIN);
+      if (c.includes('s')) y1 = entre(y1 + dy, y0 + MIN, 1);
+      ret = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
+    posicionarCaixa();
+  });
+  const soltar = () => { if (arrasto) { arrasto = null; aplicarRecorte(); } };
+  caixa.addEventListener('pointerup', soltar);
+  caixa.addEventListener('pointercancel', soltar);
+
+  // Teclado: setas movem; com Shift, as setas mudam o tamanho.
+  caixa.addEventListener('keydown', ev => {
+    const passos = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (!passos) return;
+    ev.preventDefault();
+    const p = .02;
+    if (ev.shiftKey) {
+      ret.w = entre(ret.w + passos[0] * p, MIN, 1 - ret.x);
+      ret.h = entre(ret.h + passos[1] * p, MIN, 1 - ret.y);
+    } else {
+      ret.x = entre(ret.x + passos[0] * p, 0, 1 - ret.w);
+      ret.y = entre(ret.y + passos[1] * p, 0, 1 - ret.h);
+    }
+    posicionarCaixa();
+    clearTimeout(espera);
+    espera = setTimeout(aplicarRecorte, 250);
+  });
+}
+
+function ligar() {
+  $('foto').addEventListener('change', () => {
+    const arquivo = $('foto').files[0];
+    if (arquivo) receberFoto(arquivo);
+  });
+
+  ligarRecorte();
+
+  const MASCARA = { cpf: formatarCpf, celular: formatarCelular, cep: formatarCep };
+  for (const campo of CAMPOS) {
+    $(campo).addEventListener('input', () => {
+      const e = $(campo);
+      if (MASCARA[campo]) { const f = MASCARA[campo](e.value); if (f !== e.value) e.value = f; }
+      estado[campo] = e.value;
+      if (campo === 'cep') buscarCep();
+      if (!pedidoAberto) return;
+      $('texto').value = textoDoPedido();
+      limparSituacao();
+      clearTimeout(esperaCartao);
+      esperaCartao = setTimeout(() => { esperaCartao = 0; desenharCartaoDeNovo(); }, 350);
+    });
+  }
+
+  $('form').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const erro = $('erroPedido');
+    if (exemplo) {
+      erro.textContent = 'Falta a foto da escrita. Escolha a foto no passo 1.';
+      $('rotuloFoto').scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (!mascara) {
+      erro.textContent = 'Ainda não achei o nome na foto. Ajuste o retângulo no passo 1.';
+      $('editor').scrollIntoView({ block: 'center' });
+      return;
+    }
+    const falta = [
+      [estado.cliente.trim().split(/\s+/).length >= 2, 'cliente', 'Escreva o seu nome completo, com sobrenome.'],
+      [cpfValido(estado.cpf), 'cpf', soDigitos(estado.cpf, 11).length < 11
+        ? 'Escreva o CPF com os 11 números.'
+        : 'Confira o CPF: os números digitados não formam um CPF válido.'],
+      [[10, 11].includes(soDigitos(estado.celular, 11).length), 'celular', 'Escreva o celular com o DDD.'],
+      [/^[A-Za-z0-9._]{1,30}$/.test(arrobaLimpa(estado.arroba)), 'arroba', 'Escreva o seu @ do Instagram, sem espaços.'],
+      [soDigitos(estado.cep, 8).length === 8, 'cep', 'Escreva o CEP com os 8 números.'],
+      [!!estado.uf, 'uf', 'Escolha o estado.'],
+      [estado.cidade.trim().length >= 2, 'cidade', 'Escreva a cidade.'],
+      [estado.bairro.trim().length >= 2, 'bairro', 'Escreva o bairro.'],
+      [estado.rua.trim().length >= 3, 'rua', 'Escreva a rua.'],
+      [estado.numero.trim().length >= 1, 'numero', 'Escreva o número. Se não tiver, escreva s/n.']
+    ].find(f => !f[0]);
+    if (falta) {
+      erro.textContent = falta[2];
+      $(falta[1]).focus();
+      return;
+    }
+    erro.textContent = '';
+    abrirRevisao();
+  });
+
+  $('confirmar').addEventListener('click', () => {
+    etapaDaRevisao(true);
+    $('miolo').scrollTop = 0;
+    $('copiar').focus();
+  });
+  $('corrigir').addEventListener('click', fecharRevisao);
+  $('corrigir2').addEventListener('click', fecharRevisao);
+  $('revisao').addEventListener('close', () => { pedidoAberto = false; });
+
+  // Copia o cartão como imagem. Onde o aparelho não deixa, a pessoa salva a imagem ou usa o texto.
+  $('copiar').addEventListener('click', async () => {
+    const sit = $('situacao');
+    if (esperaCartao) { clearTimeout(esperaCartao); esperaCartao = 0; desenharCartaoDeNovo(); }
+    try {
+      if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error('sem cópia de imagem');
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': cartaoBlob || cartaoPronto })]);
+      sit.textContent = 'Pedido copiado como imagem. Agora abra a conversa e cole.';
+    } catch {
+      $('emTexto').open = true;
+      sit.textContent = 'Não consegui copiar a imagem neste aparelho. Toque e segure a imagem (no computador, clique com o botão direito) e escolha copiar ou salvar, ou tire um print dela. O pedido em texto está abaixo do cartão.';
+      $('emTexto').scrollIntoView({ block: 'nearest' });
+    }
+  });
+
+  $('compartilhar').addEventListener('click', async () => {
+    const sit = $('situacao');
+    if (esperaCartao) { clearTimeout(esperaCartao); esperaCartao = 0; desenharCartaoDeNovo(); }
+    if (!cartaoBlob) { sit.textContent = 'O cartão ainda está sendo preparado. Toque de novo em um instante.'; return; }
+    try {
+      await navigator.share({ files: [new File([cartaoBlob], 'pedido-expressao-manual.png', { type: 'image/png' })] });
+      sit.textContent = 'Confira na conversa do Instagram se o cartão chegou e mande também a foto da escrita.';
+    } catch (erro) {
+      if (erro && erro.name === 'AbortError') return;   // a pessoa fechou o compartilhar
+      sit.textContent = 'Não consegui abrir o compartilhar deste aparelho. Use "Copiar pedido" e cole na conversa.';
+    }
+  });
+
+  $('copiarTexto').addEventListener('click', async () => {
+    const campo = $('texto');
+    try {
+      await navigator.clipboard.writeText(campo.value);
+      $('situacaoTexto').textContent = 'Texto copiado. Agora abra a conversa e cole.';
+    } catch {
+      campo.focus();
+      campo.select();
+      $('situacaoTexto').textContent = 'Não consegui copiar sozinho. O texto está selecionado: copie e cole na conversa.';
+    }
+  });
+}
+
+/* ---------- Início ---------- */
+function iniciar(salvo) {
+  for (const chave of Object.keys(OPCOES)) {
+    if (salvo && OPCOES[chave].some(o => o.id === salvo[chave])) estado[chave] = salvo[chave];
+  }
+  if (salvo) {
+    for (const campo of CAMPOS) if (typeof salvo[campo] === 'string') estado[campo] = salvo[campo];
+  }
+  montarGrupo('linha', '');
+  montarGrupo('tecido', 'tecido');
+  montarGrupo('moldura', 'moldura');
+  montarGrupo('apoio', '');
+  for (const campo of CAMPOS) $(campo).value = estado[campo];
+  mascara = mascaraDeExemplo();
+  ligar();
+  iniciar3d();
+  atualizar();
+}
+
+window.claude?.hot?.snapshot(() => ({ ...estado, cpf: '' }));
+window.claude?.hot?.ready ? window.claude.hot.ready(iniciar) : iniciar(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
